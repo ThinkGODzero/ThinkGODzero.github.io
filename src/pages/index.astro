@@ -79,7 +79,16 @@ for (const subject of STUDY_SUBJECTS) {
       {TOPICS.map((topic) => (
         <a class="topic" href={`/research#${topic.slug}`}>
           <span class="index">{topic.index}</span>
-          <EngineeringDiagrams kind={topic.slug} idPrefix={`home-${topic.slug}`} />
+          <div class="topic-media">
+            <img
+              src={topic.image}
+              alt={topic.title.en}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <h3>
             <BiSpan en={topic.title.en} ko={topic.title.ko} />
           </h3>

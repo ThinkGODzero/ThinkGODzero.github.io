@@ -61,6 +61,7 @@
   --clear: transparent;
   --header: rgba(5, 10, 14, 0.94);
   --shade: rgba(5, 10, 14, 0.84);
+  --media-vignette: rgba(9, 17, 23, 0.55);
 
   --display: "Space Grotesk", "Pretendard Variable", "Segoe UI", sans-serif;
   --body: "Inter", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

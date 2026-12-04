@@ -15,6 +15,7 @@ export type StudySubjectSlug =
 export interface TopicMeta {
   slug: TopicSlug;
   index: string;
+  image: string;
   title: BiText;
   summary: BiText;
   scope: BiText;
@@ -37,7 +38,8 @@ export const SITE = {
 export const TOPICS: TopicMeta[] = [
   {
     slug: 'antenna-in-package',
-    index: '/ 01',
+    index: '01',
+    image: '/images/topics/antenna-in-package.jpg',
     title: { en: 'Antenna-in-Package', ko: '패키지 집적 안테나 (AiP)' },
     summary: {
       en: 'Integrating radiators, heterogeneous substrates, and vertical vias in a single package.',
@@ -50,7 +52,8 @@ export const TOPICS: TopicMeta[] = [
   },
   {
     slug: 'radar-system',
-    index: '/ 02',
+    index: '02',
+    image: '/images/topics/radar-system.jpg',
     title: { en: 'Radar System', ko: '레이더 시스템' },
     summary: {
       en: 'Shaping array beams and interpreting the echoes they return.',
@@ -63,7 +66,8 @@ export const TOPICS: TopicMeta[] = [
   },
   {
     slug: 'ai-co-design',
-    index: '/ 03',
+    index: '03',
+    image: '/images/topics/ai-co-design.jpg',
     title: { en: 'AI Co-design', ko: 'AI 공동 설계' },
     summary: {
       en: 'Linking electromagnetic response to learning-based design optimization.',

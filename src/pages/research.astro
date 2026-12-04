@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BiSpan from '@/components/BiSpan.astro';
-import EngineeringDiagrams from '@/components/EngineeringDiagrams.astro';
 import { TOPICS } from '@/i18n/locale';
 import { RESEARCH_PROJECTS } from '@/data/research';
 ---
@@ -37,11 +36,17 @@ import { RESEARCH_PROJECTS } from '@/data/research';
         </div>
 
         <div
-          class="panel-cell"
-          style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center;"
+          class="panel-cell research-pillar-card"
         >
-          <div style="color: var(--diagram);">
-            <EngineeringDiagrams kind={topic.slug} idPrefix={`res-${topic.slug}`} />
+          <div class="topic-media topic-media--research">
+            <img
+              src={topic.image}
+              alt={topic.title.en}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div>
             <p class="summary" style="margin-top: 0; font-size: 14.5px; color: var(--ink);">

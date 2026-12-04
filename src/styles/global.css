@@ -488,6 +488,55 @@ h3 {
   color: var(--diagram);
 }
 
+.topic-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 12px 0 16px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--canvas);
+  border: var(--rule);
+}
+
+.topic-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease-out;
+}
+
+.topic:hover .topic-media img {
+  transform: scale(1.035);
+}
+
+.topic-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, var(--clear) 58%, var(--media-vignette) 100%);
+}
+
+.topic-media--research {
+  margin: 0;
+}
+
+.research-pillar-card {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .research-pillar-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
 .summary {
   color: var(--slate);
   font-size: 13.5px;
