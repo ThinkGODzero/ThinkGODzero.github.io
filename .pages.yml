@@ -1,0 +1,73 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: blog
+    label: Blog (Study & Insight Archive)
+    type: collection
+    path: src/content/blog
+    view:
+      fields: [title, archive, lang, date, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: lang
+        label: Language
+        type: select
+        required: true
+        options:
+          values:
+            - { value: en, label: English }
+            - { value: ko, label: Korean }
+      - name: translationKey
+        label: Translation Slug (shared by EN/KR pair)
+        type: string
+        required: true
+      - name: archive
+        label: Archive
+        type: select
+        required: true
+        options:
+          values:
+            - { value: study, label: Study Archive }
+            - { value: insight, label: Insight Archive }
+      - name: subject
+        label: Study Subject
+        type: select
+        options:
+          values:
+            - { value: electromagnetism, label: Electromagnetism }
+            - { value: antenna-theory, label: Antenna Theory }
+            - { value: microwave-theory, label: Microwave Theory }
+            - { value: quantum-optics, label: Quantum Optics }
+      - name: topic
+        label: Insight Topic
+        type: select
+        options:
+          values:
+            - { value: rf-packaging, label: RF Packaging / AiP }
+            - { value: beamforming, label: Radar & Beamforming }
+            - { value: surrogate-models, label: AI Co-design }
+            - { value: general, label: General }
+      - name: tag
+        label: Display Tag
+        type: string
+        required: true
+      - name: draft
+        label: Draft Badge
+        type: boolean
+        default: false
+      - name: body
+        label: Body (Markdown + KaTeX math)
+        type: rich-text
