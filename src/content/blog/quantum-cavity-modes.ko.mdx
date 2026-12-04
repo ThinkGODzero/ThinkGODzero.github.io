@@ -1,0 +1,27 @@
+---
+title: "양자화된 공진기 모드와 제인스-커밍스(Jaynes–Cummings) 모형"
+summary: "단일 전자기 모드의 양자화에서 공진기 내 빛-물질 결맞음 상호작용까지 핵심 구조를 정리합니다."
+date: 2026-12-04
+lang: ko
+translationKey: quantum-cavity-modes
+archive: study
+subject: quantum-optics
+tag: 양자광학
+draft: true
+---
+
+무손실 광 공진기 내부에 갇힌 주파수 $\omega_c$의 단일 전자기 모드는 소멸·생성 연산자 $\hat{a}, \hat{a}^\dagger$를 갖는 양자 조화 진동자 해밀토니안으로 기술됩니다.
+
+$$
+\hat{H}_{\text{field}} = \hbar \omega_c \left(\hat{a}^\dagger \hat{a} + \frac{1}{2}\right)
+$$
+
+## 이준위 원자와의 결합
+
+회전파 근사(Rotating-Wave Approximation) 아래 단일 공진기 모드가 결합 세기 $g$로 이준위 계($\omega_a$)와 상호작용할 때 제인스-커밍스 해밀토니안을 얻습니다.
+
+$$
+\hat{H}_{\text{JC}} = \hbar \omega_c \hat{a}^\dagger \hat{a} + \frac{1}{2}\hbar \omega_a \hat{\sigma}_z + \hbar g \left(\hat{a}\hat{\sigma}_+ + \hat{a}^\dagger \hat{\sigma}_-\right)
+$$
+
+결합 세기 $g$가 공진기 감쇠율 $\kappa$와 자발 방출률 $\gamma$를 상회하는 강결합 영역에서는 광자와 물질 상태 사이에 결맞음 진공 라비 진동(Vacuum Rabi oscillation)이 나타납니다.

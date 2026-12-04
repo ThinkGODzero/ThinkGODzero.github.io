@@ -1,0 +1,74 @@
+/* Hallmark | custom technical editorial | signature: four research threads meet at one antenna feedpoint. */
+/* Critique: preserve the breathing room around the field drawing and the reading measure of both scripts. */
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --canvas: #050a0e;
+  --surface: #091117;
+  --raised: #0e1922;
+  --ink: #f1f5f9;
+  --slate: #94a3b8;
+  --muted: #64748b;
+  --caption: #95a7b6;
+  --accent: #2dd4bf;
+  --accent-text: #8ad9cb;
+  --button: #ace8dc;
+  --on-button: #102b29;
+
+  --pill: 9999px;
+  --notice-radius: 16px;
+  --card-radius: 12px;
+  --glass-blur: blur(14px);
+  --glass-smoke: rgba(18, 30, 38, 0.88);
+  --glass-hover: #233640;
+  --glass-active: #30454e;
+  --glass-rim: rgba(176, 209, 221, 0.29);
+  --glass-rim-lit: rgba(194, 227, 233, 0.54);
+  --glass-reflection: inset 0 1px 0 rgba(230, 248, 250, 0.16);
+  --glass-sheen: linear-gradient(155deg, rgba(207, 238, 245, 0.09), transparent 58%);
+  --teal-glass: rgba(25, 83, 77, 0.88);
+  --teal-hover: #245f58;
+  --teal-ink: #dbfff4;
+  --teal-rim: rgba(135, 231, 209, 0.59);
+  --teal-sheen: linear-gradient(155deg, rgba(167, 255, 228, 0.19), transparent 65%);
+  --glass-feedback: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out;
+
+  --line: rgba(148, 179, 198, 0.14);
+  --line-strong: rgba(148, 179, 198, 0.31);
+  --dots: rgba(148, 179, 198, 0.17);
+  --hover: rgba(45, 212, 191, 0.045);
+
+  --blue: #38bdf8;
+  --violet: #a78bfa;
+  --gold: #e0a958;
+  --rose: #c06c9a;
+  --sky: #8bdcff;
+  --ice: #d2f3ff;
+  --return-violet: #b39ceb;
+  --gold-crest: #ffdb98;
+
+  --blue-metal: #172a36;
+  --board: #13262c;
+  --board-edge: #1f343a;
+  --copper: #9f7949;
+  --substrate: #211f2d;
+  --substrate-edge: #343144;
+  --signal: #bbded6;
+  --diagram: #81bcb7;
+  --construction: #495e69;
+
+  --clear: transparent;
+  --header: rgba(5, 10, 14, 0.94);
+  --shade: rgba(5, 10, 14, 0.84);
+
+  --display: "Space Grotesk", "Pretendard Variable", "Segoe UI", sans-serif;
+  --body: "Inter", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --korean: "Pretendard Variable", "Inter", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", "Pretendard Variable", Consolas, monospace;
+
+  --frame: 1200px;
+  --inset: clamp(22px, 4.2vw, 58px);
+  --rule: 1px solid var(--line);
+  --dots-grid: radial-gradient(circle, var(--dots) 0.7px, var(--clear) 0.9px);
+}

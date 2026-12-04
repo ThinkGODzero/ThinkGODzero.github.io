@@ -1,0 +1,17 @@
+---
+title: "대리 모델로 설계 최적화 루프 구성하기"
+summary: "미분 가능한 고속 전자기 대리 모델이 RF 아키텍처 탐색을 가속하는 지점과, 풀웨이브 시뮬레이션이 반드시 검증해야 할 경계를 정리합니다."
+date: 2026-12-02
+lang: ko
+translationKey: closing-loop-surrogate-model
+archive: insight
+topic: surrogate-models
+tag: 대리 모델
+draft: true
+---
+
+3차원 다층 안테나 패키지의 최종 기준은 여전히 풀웨이브(full-wave) 전자기 시뮬레이션이지만, 수천 개의 형상 조합을 매번 계산하는 것은 큰 병목이 됩니다.
+
+## 설계 루프 안의 미분 가능한 대리 모델
+
+경량 신경망 대리 모델과 선별적 풀웨이브 검증을 결합하면 목표 $S_{11}$ 및 방사 패턴 스펙에서 기판·형상 파라미터로 역전파(backpropagation) 기반 탐색을 빠르게 수행하면서도 물리적 정합성을 유지할 수 있습니다.

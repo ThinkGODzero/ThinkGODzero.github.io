@@ -1,0 +1,19 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local design tooling cache
+.impeccable/
+

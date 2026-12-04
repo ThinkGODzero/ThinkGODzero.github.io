@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import EngineeringDiagrams from '@/components/EngineeringDiagrams.astro';
+import ArchiveRow from '@/components/ArchiveRow.astro';
+import { STUDY_SUBJECTS, type StudySubjectMeta } from '@/i18n/locale';
+import { getStudyGroups } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  return STUDY_SUBJECTS.map((subject) => ({
+    params: { subject: subject.slug },
+    props: { subject },
+  }));
+}
+
+interface Props {
+  subject: StudySubjectMeta;
+}
+
+const { subject } = Astro.props;
+const notes = await getStudyGroups(subject.slug);
+---
+
+<BaseLayout
+  titleEn={`${subject.title.en} — Study Archive | Duhyeon Kim`}
+  titleKo={`${subject.title.ko} — 공부 노트 | 김두현`}
+  activeNav="blog"
+>
+  <section class="page-hero">
+    <a class="breadcrumb" href="/study">
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M17 10H4m5 5-5-5 5-5" />
+      </svg>
+      <BiSpan en="Study Archive" ko="공부 노트" />
+    </a>
+
+    <div style="display:grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 28px; align-items: center;">
+      <div>
+        <h1>
+          <BiSpan en={subject.title.en} ko={subject.title.ko} />
+        </h1>
+        <p class="page-lead">
+          <BiSpan en={subject.lead.en} ko={subject.lead.ko} />
+        </p>
+      </div>
+      <div style="color: var(--diagram);">
+        <EngineeringDiagrams kind={subject.slug} idPrefix={`subject-${subject.slug}`} />
+      </div>
+    </div>
+
+    <div class="filter-bar" aria-label="Switch study subject">
+      {STUDY_SUBJECTS.map((item) => (
+        <a
+          href={`/study/${item.slug}`}
+          class={`filter-pill ${item.slug === subject.slug ? 'is-active' : ''}`}
+          aria-current={item.slug === subject.slug ? 'page' : undefined}
+        >
+          <BiSpan en={item.title.en} ko={item.title.ko} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="notes-list-heading">
+    <div class="section-head">
+      <h2 id="notes-list-heading">
+        <BiSpan en="Recorded Notes" ko="기록된 노트" />
+      </h2>
+      <span class="mono-meta">
+        <BiSpan
+          en={`${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`}
+          ko={`총 ${notes.length}편`}
+        />
+      </span>
+    </div>
+
+    {notes.length > 0 ? (
+      <div class="rows">
+        {notes.map((group) => (
+          <ArchiveRow group={group} />
+        ))}
+      </div>
+    ) : (
+      <div class="panel-cell">
+        <p class="summary" style="margin-top:0;">
+          <BiSpan
+            en="No notes published in this subject yet. Add an MDX file under src/content/blog/ with this subject slug to populate it automatically."
+            ko="아직 이 과목에 게시된 노트가 없습니다. src/content/blog/ 폴더에 해당 과목 MDX 파일을 추가하면 자동으로 기록됩니다."
+          />
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

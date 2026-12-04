@@ -1,0 +1,176 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import BiSpan from '@/components/BiSpan.astro';
+import { SITE } from '@/i18n/locale';
+
+interface Props {
+  titleEn: string;
+  titleKo: string;
+  descriptionEn?: string;
+  descriptionKo?: string;
+  activeNav?: 'home' | 'research' | 'publications' | 'cv' | 'blog';
+  includeKatex?: boolean;
+}
+
+const {
+  titleEn,
+  titleKo,
+  descriptionEn = 'Duhyeon Kim — RF, Antenna-in-Package, Radar Systems, and AI Co-design research portfolio and bilingual technical blog.',
+  descriptionKo = '김두현 — RF, 패키지 집적 안테나(AiP), 레이더 시스템 및 AI 공동 설계 연구 포트폴리오와 기술 블로그.',
+  activeNav = 'home',
+  includeKatex = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-title-en={titleEn} data-title-ko={titleKo}>{titleEn}</title>
+    <meta name="description" content={descriptionEn} data-desc-en={descriptionEn} data-desc-ko={descriptionKo} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    {includeKatex && (
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+        crossorigin="anonymous"
+      />
+    )}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('pioneer-language');
+          if (saved === 'ko' || saved === 'en') {
+            document.documentElement.lang = saved;
+            document.documentElement.dataset.lang = saved;
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      <BiSpan en="Skip to content" ko="본문으로 건너뛰기" />
+    </a>
+
+    <header class="mast">
+      <div class="frame">
+        <a class="brand" href="/">
+          <svg
+            aria-hidden="true"
+            class="mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.55"
+            stroke-linecap="square"
+          >
+            <path d="m2 25 9-14 9 14M8 25l9-14 9 14M14 25l9-14 7 11" />
+            <path d="m12.5 7.3 2.1-3.2" />
+          </svg>
+          <BiSpan en={SITE.brand.en} ko={SITE.brand.ko} />
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="/research" aria-current={activeNav === 'research' ? 'page' : undefined}>
+            <BiSpan en="Research" ko="연구" />
+          </a>
+          <a href="/publications" aria-current={activeNav === 'publications' ? 'page' : undefined}>
+            <BiSpan en="Publications" ko="논문" />
+          </a>
+          <a href="/cv" aria-current={activeNav === 'cv' ? 'page' : undefined}>
+            <BiSpan en="CV" ko="이력" />
+          </a>
+          <a href="/blog" aria-current={activeNav === 'blog' ? 'page' : undefined}>
+            <BiSpan en="Blog" ko="블로그" />
+          </a>
+        </nav>
+
+        <div class="lang" role="group" aria-label="Language switch">
+          <button type="button" lang="en" data-lang-btn="en" aria-label="English" aria-pressed="true">
+            EN
+          </button>
+          <button type="button" lang="ko" data-lang-btn="ko" aria-label="한국어" aria-pressed="false">
+            KR
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="frame">
+      <slot />
+    </main>
+
+    <footer class="frame">
+      <strong>
+        <BiSpan en={SITE.footerBrand.en} ko={SITE.footerBrand.ko} />
+      </strong>
+      <div class="socials">
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          <BiSpan en="GitHub" ko="깃허브" />
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 15 15 5M5 5h10v10" />
+          </svg>
+        </a>
+        <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+          <BiSpan en="LinkedIn" ko="링크드인" />
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 15 15 5M5 5h10v10" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const buttons = [...document.querySelectorAll('[data-lang-btn]')];
+        const titleEl = document.querySelector('title');
+        const metaDesc = document.querySelector('meta[name="description"]');
+
+        function applyLang(lang, persist) {
+          root.lang = lang;
+          root.dataset.lang = lang;
+          buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));
+          });
+          if (titleEl) {
+            const nextTitle = lang === 'ko' ? titleEl.dataset.titleKo : titleEl.dataset.titleEn;
+            if (nextTitle) document.title = nextTitle;
+          }
+          if (metaDesc) {
+            const nextDesc = lang === 'ko' ? metaDesc.dataset.descKo : metaDesc.dataset.descEn;
+            if (nextDesc) metaDesc.setAttribute('content', nextDesc);
+          }
+          if (persist) {
+            try {
+              localStorage.setItem('pioneer-language', lang);
+            } catch {}
+          }
+          document.dispatchEvent(new CustomEvent('pioneer:langchange', { detail: { lang } }));
+        }
+
+        const initial = root.dataset.lang === 'ko' ? 'ko' : 'en';
+        applyLang(initial, false);
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const next = btn.dataset.langBtn === 'ko' ? 'ko' : 'en';
+            if (root.dataset.lang === next) return;
+            applyLang(next, true);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

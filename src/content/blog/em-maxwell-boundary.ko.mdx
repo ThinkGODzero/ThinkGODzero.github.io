@@ -1,0 +1,29 @@
+---
+title: "맥스웰 회전 방정식과 이종 경계면 연속 조건"
+summary: "시간 조화 맥스웰 방정식에서 이종 유전체 경계면의 접선 성분 연속 조건을 유도합니다."
+date: 2026-12-04
+lang: ko
+translationKey: em-maxwell-boundary
+archive: study
+subject: electromagnetism
+tag: 전자기학
+draft: true
+---
+
+$e^{j\omega t}$ 시간 의존성을 갖는 시간 조화(time-harmonic) 영역에서 전기장과 자기장의 결합은 다음 두 회전(curl) 방정식으로 기술됩니다.
+
+$$
+\nabla \times \mathbf{E} = -j\omega \mu \mathbf{H}, \qquad \nabla \times \mathbf{H} = \mathbf{J} + j\omega \varepsilon \mathbf{E}
+$$
+
+## 이종 기판 경계면에서의 접선 성분 연속성
+
+패키지 집적 안테나(AiP)처럼 서로 다른 유전율을 가진 두 기판(예: 글래스 인터포저와 유기 빌드업 필름) 경계면을 전자기파가 통과할 때, 경계면을 가로지르는 미소 폐경로에 스토크스 정리를 적용하면 다음 경계 조건을 얻습니다.
+
+$$
+\hat{n} \times (\mathbf{E}_2 - \mathbf{E}_1) = \mathbf{0}, \qquad \hat{n} \times (\mathbf{H}_2 - \mathbf{H}_1) = \mathbf{J}_s
+$$
+
+표면 전류원이 없는 유전체 경계면($\mathbf{J}_s = \mathbf{0}$)에서는 전기장과 자기장의 접선 성분이 모두 연속이며, 법선 성분은 $\hat{n} \cdot (\mathbf{D}_2 - \mathbf{D}_1) = \rho_s$ 관계를 따릅니다.
+
+> 이 글은 수식(KaTeX) 렌더링과 실시간 **EN / KR** 본문 전환을 확인하기 위한 공부 노트 초안 템플릿입니다. 추후 직접 정리한 노트로 자유롭게 교체·확장할 수 있습니다.

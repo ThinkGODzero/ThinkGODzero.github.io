@@ -1,0 +1,27 @@
+---
+title: "Uniform Linear Array Factor and Beam Steering"
+summary: "Deriving the closed-form array factor, progressive phase shift, and grating-lobe spacing limit."
+date: 2026-12-04
+lang: en
+translationKey: antenna-array-factor
+archive: study
+subject: antenna-theory
+tag: Antenna Theory
+draft: true
+---
+
+For an $N$-element uniform linear array spaced by $d$ along the $z$-axis with progressive inter-element phase shift $\beta$, the normalized array factor is:
+
+$$
+\text{AF}(\theta) = \frac{1}{N} \frac{\sin\left(\frac{N\psi}{2}\right)}{\sin\left(\frac{\psi}{2}\right)}, \qquad \psi = k d \cos\theta + \beta
+$$
+
+## Steering Condition and Element Spacing
+
+To steer the main beam toward $\theta = \theta_0$, we set $\psi(\theta_0) = 0$:
+
+$$
+\beta = -k d \cos\theta_0
+$$
+
+Keeping $d \le \lambda / 2$ prevents grating lobes from entering visible space across full scan angles, which directly constrains element pitch and mutual coupling in compact radar and AiP modules.

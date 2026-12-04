@@ -1,0 +1,52 @@
+---
+import BiSpan from '@/components/BiSpan.astro';
+import { formatDate } from '@/i18n/locale';
+import { availabilityLabel, type BlogGroup } from '@/lib/blog';
+
+interface Props {
+  group: BlogGroup;
+}
+
+const { group } = Astro.props;
+const dateText = formatDate(group.date);
+const avail = availabilityLabel(group);
+const titleEn = group.en?.data.title ?? group.ko?.data.title ?? group.slug;
+const titleKo = group.ko?.data.title ?? group.en?.data.title ?? group.slug;
+const tagEn = group.en?.data.tag ?? group.ko?.data.tag ?? '';
+const tagKo = group.ko?.data.tag ?? group.en?.data.tag ?? '';
+---
+
+<a
+  href={`/blog/${group.slug}`}
+  class="entry"
+  data-archive={group.archive}
+  data-subject={group.subject ?? ''}
+  data-topic={group.topic ?? 'general'}
+>
+  <span class="entry-meta">
+    <time class="date" datetime={group.date.toISOString().slice(0, 10)}>
+      <BiSpan en={dateText.en} ko={dateText.ko} />
+    </time>
+    {group.draft && (
+      <span class="draft">
+        <BiSpan en="Draft" ko="초안" />
+      </span>
+    )}
+  </span>
+
+  <span class="entry-name">
+    <BiSpan en={titleEn} ko={titleKo} />
+  </span>
+
+  <span class="tag">
+    <BiSpan en={tagEn} ko={tagKo} />
+  </span>
+
+  <span class="availability">
+    <BiSpan en={avail.en} ko={avail.ko} />
+  </span>
+
+  <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M5 15 15 5M5 5h10v10" />
+  </svg>
+</a>

@@ -1,0 +1,140 @@
+---
+import type { TopicSlug, StudySubjectSlug } from '@/i18n/locale';
+
+interface Props {
+  kind: TopicSlug | StudySubjectSlug;
+  idPrefix?: string;
+}
+
+const { kind, idPrefix = 'diag' } = Astro.props;
+const smithId = `${idPrefix}-smith-disc`;
+---
+
+{kind === 'antenna-in-package' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 280 112">
+    <path class="hidden-line" d="M32 95h204M53 26v72m167-70v70" />
+    <path class="substrate" d="M55 77l108 13 59-25-108-12Z" />
+    <path class="guide" d="M55 77v5l108 14 59-26v-5m-59 26v5" />
+    <path class="substrate" d="M55 63l108 13 59-25-108-12Z" />
+    <path class="guide" d="M55 63v5l108 14 59-26v-5m-59 26v5" />
+    <path class="metal" d="M55 48l108 13 59-25-108-12Z" />
+    <path class="guide" d="M55 48v5l108 14 59-26v-5m-59 26v5" />
+    <path class="copper" d="m85 45 66 8 39-15-65-8Z" />
+    <path d="m138 48-10 4-2 17-12 5" />
+    <path class="hidden-line" d="M78 59v17" />
+    <path class="hidden-line" d="M98 61.5v17" />
+    <path class="hidden-line" d="M118 64v17" />
+    <path class="hidden-line" d="M138 66.5v17" />
+    <path class="hidden-line" d="M158 69v17" />
+    <path d="M124 23q16-11 33 1m-39-7q23-16 47 2m-55-8q32-21 64 3" />
+    <path class="guide" d="M195 49h23l10-9h16" />
+    <circle class="point" cx="195" cy="49" r="2" />
+  </svg>
+)}
+
+{kind === 'radar-system' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 280 112">
+    <path class="hidden-line" d="M32 88h220M84 95 215 23" />
+    <path class="metal" d="M59 49l21 4 10-5-20-4Z" />
+    <path class="guide" d="M59 49v4l21 4 10-5v-4" />
+    <path class="metal" d="M59 61l21 4 10-5-20-4Z" />
+    <path class="guide" d="M59 61v4l21 4 10-5v-4" />
+    <path class="metal" d="M59 73l21 4 10-5-20-4Z" />
+    <path class="guide" d="M59 73v4l21 4 10-5v-4" />
+    <path class="metal" d="M59 85l21 4 10-5-20-4Z" />
+    <path class="guide" d="M59 85v4l21 4 10-5v-4" />
+    <path class="guide" d="M92 48q16 13 8 32" />
+    <path class="guide" d="M104 46q18 16 10 32.2" />
+    <path class="guide" d="M116 44q20 19 12 32.4" />
+    <path class="guide" d="M128 42q22 22 14 32.6" />
+    <path class="guide" d="M140 40q24 25 16 32.8" />
+    <path class="metal" d="M82 68C112 53 153 18 203 20 172 49 127 64 82 68Z" />
+    <path class="guide" d="M82 68q35-34 51-35-12 20-51 35Zm0 0q43-4 57 6-28 8-57-6Z" />
+    <path d="m207 21 6-5 6 5-6 5Z" />
+    <path class="hidden-line" d="m207 34-67 37m0 0 7-1m-7 1 4-6" />
+    <circle class="point" cx="82" cy="68" r="2.3" />
+  </svg>
+)}
+
+{kind === 'ai-co-design' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 280 112">
+    <path class="guide" d="M46,34L93,25" />
+    <path class="guide" d="M46,34L93,50" />
+    <path class="guide" d="M46,58L93,25" />
+    <path class="guide" d="M46,58L93,50" />
+    <path class="guide" d="M46,58L93,75" />
+    <path class="guide" d="M46,82L93,50" />
+    <path class="guide" d="M46,82L93,75" />
+    <path class="guide" d="M93,25L137,40" />
+    <path class="guide" d="M93,50L137,40" />
+    <path class="guide" d="M93,50L137,66" />
+    <path class="guide" d="M93,75L137,66" />
+    <path class="guide" d="M93,75L137,40" />
+    <circle class="metal" cx="46" cy="34" r="3.5" />
+    <circle class="metal" cx="46" cy="58" r="3.5" />
+    <circle class="metal" cx="46" cy="82" r="3.5" />
+    <circle class="metal" cx="93" cy="25" r="3.5" />
+    <circle class="metal" cx="93" cy="50" r="3.5" />
+    <circle class="metal" cx="93" cy="75" r="3.5" />
+    <circle class="metal" cx="137" cy="40" r="3.5" />
+    <circle class="metal" cx="137" cy="66" r="3.5" />
+    <path d="M142 53h22m-5-4 5 4-5 4" />
+    <path class="guide" d="M180 28v47h59m-59-34h54m-54 17h54" />
+    <path d="M184 40c10 0 12 3 17 6s5 20 9 21 5-29 11-30 10 3 15 3" />
+    <path class="hidden-line" d="M220 80v13H94V84m-4 4 4-4 4 4" />
+    <text x="219" y="25">S₁₁</text>
+  </svg>
+)}
+
+{kind === 'electromagnetism' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 100 84">
+    <path class="guide" d="M6 53 91 24m-41 42V8" />
+    <path d="M9 52c8-2 10-28 20-31 9-2 12 36 21 33s12-37 21-40 10 17 19 14" />
+    <path class="guide" d="M9 52c9 1 13 12 21 8s12-27 20-25 14 13 21 8 10-12 19-15" />
+  </svg>
+)}
+
+{kind === 'antenna-theory' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 100 84">
+    <circle class="guide" cx="50" cy="43" r="32" />
+    <circle class="hidden-line" cx="50" cy="43" r="20" />
+    <path class="guide" d="M9 43h82M50 6v73m-27-62 54 54m-54 0 54-54" />
+    <path class="metal" d="M50 43C26 25 35 9 50 10s24 16 0 33c24 16 15 32 0 32S26 59 50 43Z" />
+  </svg>
+)}
+
+{kind === 'microwave-theory' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 100 84">
+    <defs>
+      <clipPath id={smithId}>
+        <circle cx="50" cy="42" r="33" />
+      </clipPath>
+    </defs>
+    <circle class="guide" cx="50" cy="42" r="33" />
+    <g clip-path={`url(#${smithId})`}>
+      <path class="guide" d="M17 42h66" />
+      <circle class="guide" cx="74" cy="42" r="9" />
+      <circle class="guide" cx="66" cy="42" r="17" />
+      <circle class="guide" cx="59" cy="42" r="24" />
+      <circle class="guide" cx="83" cy="27" r="15" />
+      <circle class="guide" cx="83" cy="57" r="15" />
+      <circle class="guide" cx="83" cy="7" r="35" />
+      <circle class="guide" cx="83" cy="77" r="35" />
+      <circle class="guide" cx="83" cy="-24" r="66" />
+      <circle class="guide" cx="83" cy="108" r="66" />
+      <path d="M28 53Q42 26 68 24" />
+      <circle class="point" cx="28" cy="53" r="2" />
+      <circle class="point" cx="68" cy="24" r="2" />
+    </g>
+  </svg>
+)}
+
+{kind === 'quantum-optics' && (
+  <svg class="drawing" aria-hidden="true" viewBox="0 0 100 84">
+    <path class="hidden-line" d="M10 43h80" />
+    <path d="M16 20q7 22 0 44m68-44q-7 22 0 44" />
+    <path d="M20 42c8 -16 12 22 20 0s13 -23 20 0 11 15 20 0" />
+    <path class="guide" d="M20 42c8 16 12 -22 20 0s13 23 20 0 11 -15 20 0" />
+    <path class="guide" d="M18 17h64m-64-2v4m64-4v4" />
+  </svg>
+)}

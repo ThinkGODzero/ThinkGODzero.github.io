@@ -1,0 +1,27 @@
+---
+title: "균일 선형 배열 인자(Array Factor)와 빔 조향"
+summary: "균일 선형 배열의 배열 인자 유도, 소자 간 위상차 조건 및 그레이팅 로브 억제 간격을 정리합니다."
+date: 2026-12-04
+lang: ko
+translationKey: antenna-array-factor
+archive: study
+subject: antenna-theory
+tag: 안테나 이론
+draft: true
+---
+
+$z$축을 따라 간격 $d$로 배치된 $N$개의 균일 선형 배열(Uniform Linear Array)에 점진적 위상차 $\beta$를 인가하면 정규화된 배열 인자는 다음과 같습니다.
+
+$$
+\text{AF}(\theta) = \frac{1}{N} \frac{\sin\left(\frac{N\psi}{2}\right)}{\sin\left(\frac{\psi}{2}\right)}, \qquad \psi = k d \cos\theta + \beta
+$$
+
+## 빔 조향 조건과 소자 간격
+
+주 빔(main lobe)을 원하는 각도 $\theta = \theta_0$로 조향하려면 $\psi(\theta_0) = 0$을 만족하도록 위상차를 설정합니다.
+
+$$
+\beta = -k d \cos\theta_0
+$$
+
+전체 조향 범위에서 불필요한 그레이팅 로브(grating lobe)가 가시 영역으로 들어오지 않도록 하려면 $d \le \lambda / 2$ 조건이 필요하며, 이는 레이더 및 AiP 배열에서 소자 배치 밀도와 상호 결합(mutual coupling) 설계를 직접 결정합니다.

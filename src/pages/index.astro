@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import HeroPioneerCanvas from '@/components/HeroPioneerCanvas';
+import EngineeringDiagrams from '@/components/EngineeringDiagrams.astro';
+import ArchiveRow from '@/components/ArchiveRow.astro';
+import { TOPICS, STUDY_SUBJECTS } from '@/i18n/locale';
+import { getInsightGroups, getStudyGroups } from '@/lib/blog';
+
+const allInsights = await getInsightGroups();
+const latestInsights = allInsights.slice(0, 5);
+const allStudy = await getStudyGroups();
+
+const studyCountBySubject = new Map<string, number>();
+for (const subject of STUDY_SUBJECTS) {
+  studyCountBySubject.set(
+    subject.slug,
+    allStudy.filter((g) => g.subject === subject.slug).length
+  );
+}
+---
+
+<BaseLayout
+  titleEn="Duhyeon Kim | RF & Antenna Research"
+  titleKo="김두현 | RF 및 안테나 연구"
+  activeNav="home"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">
+        <span><BiSpan en="From materials" ko="재료에서" /></span>
+        <span><BiSpan en="to wavefronts." ko="파면까지." /></span>
+      </h1>
+
+      <p class="thesis">
+        <span data-lang-only="en">
+          I study how <strong>antenna packaging</strong>, <strong>radar systems</strong>, and{' '}
+          <strong>AI co-design</strong> shape future RF architectures.
+        </span>
+        <span data-lang-only="ko">
+          <strong>안테나 패키징</strong>, <strong>레이더 시스템</strong>, 그리고{' '}
+          <strong>AI 공동 설계</strong>를 연결해 차세대 RF 시스템의 구조를 연구합니다.
+        </span>
+      </p>
+
+      <div class="actions">
+        <a class="cta primary" href="/research">
+          <BiSpan en="Explore Research" ko="연구 둘러보기" />
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 10h13m-5-5 5 5-5 5" />
+          </svg>
+        </a>
+        <a class="cta" href="/blog">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 5q-3-2-7-1v11q4-1 7 1 3-2 7-1V4q-4-1-7 1Zm0 0v11" />
+          </svg>
+          <BiSpan en="Read Blog" ko="블로그 읽기" />
+        </a>
+      </div>
+    </div>
+
+    <HeroPioneerCanvas client:load />
+  </section>
+
+  <section id="research" class="section" aria-labelledby="topics-title">
+    <div class="section-head">
+      <h2 id="topics-title">
+        <BiSpan en="Explore the Topics" ko="연구 주제" />
+      </h2>
+      <a class="section-ref" href="/research">
+        <BiSpan en="Research index" ko="연구 목록" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15 15 5M5 5h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="topics">
+      {TOPICS.map((topic) => (
+        <a class="topic" href={`/research#${topic.slug}`}>
+          <span class="index">{topic.index}</span>
+          <EngineeringDiagrams kind={topic.slug} idPrefix={`home-${topic.slug}`} />
+          <h3>
+            <BiSpan en={topic.title.en} ko={topic.title.ko} />
+          </h3>
+          <p class="summary">
+            <BiSpan en={topic.summary.en} ko={topic.summary.ko} />
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="study" class="section" aria-labelledby="study-title">
+    <div class="section-head">
+      <h2 id="study-title">
+        <BiSpan en="Study Archive" ko="공부 노트" />
+      </h2>
+      <a class="section-ref" href="/study">
+        <BiSpan en="All study notes" ko="전체 공부 노트" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15 15 5M5 5h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="studies">
+      {STUDY_SUBJECTS.map((subject) => {
+        const count = studyCountBySubject.get(subject.slug) ?? 0;
+        return (
+          <a class="study" href={`/study/${subject.slug}`}>
+            <EngineeringDiagrams kind={subject.slug} idPrefix={`home-${subject.slug}`} />
+            <div>
+              <h3>
+                <BiSpan en={subject.title.en} ko={subject.title.ko} />
+                <span class="study-count">
+                  <BiSpan en={`${count} ${count === 1 ? 'note' : 'notes'}`} ko={`${count}편`} />
+                </span>
+              </h3>
+              <p class="summary">
+                <BiSpan en={subject.summary.en} ko={subject.summary.ko} />
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="insights" class="section" aria-labelledby="insight-title">
+    <div class="section-head">
+      <h2 id="insight-title">
+        <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
+      </h2>
+      <a class="section-ref" href="/insights">
+        <BiSpan en="All insights" ko="전체 인사이트" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15 15 5M5 5h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="rows">
+      {latestInsights.map((group) => (
+        <ArchiveRow group={group} />
+      ))}
+    </div>
+
+    <div class="section-foot">
+      <a class="pill-btn" href="/insights">
+        <BiSpan en="View more insights" ko="인사이트 더보기" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 10h13m-5-5 5 5-5 5" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

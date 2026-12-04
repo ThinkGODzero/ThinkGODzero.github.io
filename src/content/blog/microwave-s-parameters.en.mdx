@@ -1,0 +1,27 @@
+---
+title: "Scattering Matrix, Return Loss, and Smith Chart Mapping"
+summary: "Relating normalized load impedance to reflection coefficient and 2-port S-parameter metrics."
+date: 2026-12-04
+lang: en
+translationKey: microwave-s-parameters
+archive: study
+subject: microwave-theory
+tag: Microwave Theory
+draft: true
+---
+
+At microwave and millimeter-wave frequencies, direct voltage and current measurements become impractical; instead, networks are characterized via incident ($a_n$) and reflected ($b_n$) power waves:
+
+$$
+\begin{bmatrix} b_1 \\ b_2 \end{bmatrix} = \begin{bmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{bmatrix} \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}
+$$
+
+## Möbius Mapping onto the Smith Chart
+
+The complex reflection coefficient $\Gamma$ maps the right-half normalized impedance plane $z_L = Z_L / Z_0$ inside the unit disk $|\Gamma| \le 1$:
+
+$$
+\Gamma = \frac{z_L - 1}{z_L + 1}, \qquad \text{RL (dB)} = -20\log_{10}|S_{11}|
+$$
+
+Vertical via transitions in multilayer packages introduce parasitic series inductance and shunt pad capacitance that trace clear arcs on the Smith chart, guiding broadband compensation.

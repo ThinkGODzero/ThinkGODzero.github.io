@@ -1,0 +1,29 @@
+---
+title: "Maxwell’s Curl Equations and Boundary Continuity"
+summary: "Connecting differential curl relations to tangential field continuity across heterogeneous dielectric interfaces."
+date: 2026-12-04
+lang: en
+translationKey: em-maxwell-boundary
+archive: study
+subject: electromagnetism
+tag: Electromagnetism
+draft: true
+---
+
+In time-harmonic form with $e^{j\omega t}$ dependence, Maxwell’s curl equations govern how electric and magnetic fields couple across space:
+
+$$
+\nabla \times \mathbf{E} = -j\omega \mu \mathbf{H}, \qquad \nabla \times \mathbf{H} = \mathbf{J} + j\omega \varepsilon \mathbf{E}
+$$
+
+## Tangential Continuity Across Heterogeneous Substrates
+
+When an electromagnetic wave crosses the boundary between two distinct dielectric layers (for example, a low-loss glass interposer and an organic buildup film in an Antenna-in-Package stack), applying Stokes’ theorem to an infinitesimal loop straddling the interface yields:
+
+$$
+\hat{n} \times (\mathbf{E}_2 - \mathbf{E}_1) = \mathbf{0}, \qquad \hat{n} \times (\mathbf{H}_2 - \mathbf{H}_1) = \mathbf{J}_s
+$$
+
+For a source-free dielectric interface ($\mathbf{J}_s = \mathbf{0}$), both tangential $\mathbf{E}$ and tangential $\mathbf{H}$ remain continuous, whereas the normal flux densities satisfy $\hat{n} \cdot (\mathbf{D}_2 - \mathbf{D}_1) = \rho_s$.
+
+> This starter study note demonstrates KaTeX math rendering and instant **EN / KR** toggling. Replace or expand it with your own derivations anytime.

@@ -1,0 +1,10 @@
+---
+interface Props {
+  en: string;
+  ko: string;
+  class?: string;
+}
+
+const { en, ko, class: className } = Astro.props;
+---
+<span data-lang-only="en" class={className}>{en}</span><span data-lang-only="ko" class={className}>{ko}</span>

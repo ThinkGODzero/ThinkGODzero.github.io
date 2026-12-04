@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import { CV_PROFILE } from '@/data/cv';
+import { SITE } from '@/i18n/locale';
+---
+
+<BaseLayout
+  titleEn="CV | Duhyeon Kim"
+  titleKo="이력서 | 김두현"
+  activeNav="cv"
+>
+  <section class="page-hero">
+    <div class="cv-header-grid">
+      <div>
+        <h1>
+          <BiSpan en={CV_PROFILE.name.en} ko={CV_PROFILE.name.ko} />
+        </h1>
+        <p class="page-lead">
+          <BiSpan en={CV_PROFILE.summary.en} ko={CV_PROFILE.summary.ko} />
+        </p>
+
+        <div class="actions no-print" style="margin-top: 22px;">
+          <button type="button" class="cta primary" onclick="window.print()">
+            <BiSpan en="Print / Save PDF" ko="인쇄 / PDF 저장" />
+          </button>
+          <a class="cta" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            <BiSpan en="LinkedIn" ko="링크드인" />
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 15 15 5M5 5h10v10" />
+            </svg>
+          </a>
+          <a class="cta" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            <BiSpan en="GitHub" ko="깃허브" />
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 15 15 5M5 5h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="cv-portrait-frame">
+        <img
+          src="/images/duhyeon-kim.png"
+          alt="Duhyeon Kim portrait"
+          width="176"
+          height="235"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Curriculum Vitae Details">
+    <div class="cv-block" style="border-top: 0; padding-top: 0;">
+      <h2 style="font-size: 18px; color: var(--accent-text);">
+        <BiSpan en="Research Interests" ko="연구 관심 분야" />
+      </h2>
+      <ul style="margin: 0; padding-left: 18px; color: var(--slate); line-height: 1.8;">
+        {CV_PROFILE.interests.map((item) => (
+          <li>
+            <BiSpan en={item.en} ko={item.ko} />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <h2 style="font-size: 18px; color: var(--accent-text);">
+        <BiSpan en="Education" ko="학력" />
+      </h2>
+      <div>
+        {CV_PROFILE.education.length > 0 ? (
+          CV_PROFILE.education.map((ed) => (
+            <div class="cv-list-item">
+              <div>
+                <div class="entry-name"><BiSpan en={ed.title.en} ko={ed.title.ko} /></div>
+                <p class="summary" style="margin-top: 4px;"><BiSpan en={ed.org.en} ko={ed.org.ko} /></p>
+              </div>
+              <span class="date"><BiSpan en={ed.period.en} ko={ed.period.ko} /></span>
+            </div>
+          ))
+        ) : (
+          <p class="summary" style="margin-top: 0;">
+            <BiSpan
+              en="Add education entries in src/data/cv.ts."
+              ko="학력 사항은 src/data/cv.ts에 추가하면 자동 반영됩니다."
+            />
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h2 style="font-size: 18px; color: var(--accent-text);">
+        <BiSpan en="Experience" ko="경력 및 연구 경험" />
+      </h2>
+      <div>
+        {CV_PROFILE.experience.length > 0 ? (
+          CV_PROFILE.experience.map((ex) => (
+            <div class="cv-list-item">
+              <div>
+                <div class="entry-name"><BiSpan en={ex.title.en} ko={ex.title.ko} /></div>
+                <p class="summary" style="margin-top: 4px;"><BiSpan en={ex.org.en} ko={ex.org.ko} /></p>
+              </div>
+              <span class="date"><BiSpan en={ex.period.en} ko={ex.period.ko} /></span>
+            </div>
+          ))
+        ) : (
+          <p class="summary" style="margin-top: 0;">
+            <BiSpan
+              en="Add research and engineering experience in src/data/cv.ts."
+              ko="연구실·인턴·프로젝트 경험은 src/data/cv.ts에 추가하면 자동 반영됩니다."
+            />
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h2 style="font-size: 18px; color: var(--accent-text);">
+        <BiSpan en="Technical Focus" ko="기술 분야" />
+      </h2>
+      <div>
+        {CV_PROFILE.skills.map((sk) => (
+          <div class="cv-list-item">
+            <div>
+              <div class="entry-name"><BiSpan en={sk.group.en} ko={sk.group.ko} /></div>
+              <p class="summary" style="margin-top: 4px;">{sk.items}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

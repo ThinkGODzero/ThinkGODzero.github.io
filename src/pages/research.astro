@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import EngineeringDiagrams from '@/components/EngineeringDiagrams.astro';
+import { TOPICS } from '@/i18n/locale';
+import { RESEARCH_PROJECTS } from '@/data/research';
+---
+
+<BaseLayout
+  titleEn="Research | Duhyeon Kim"
+  titleKo="연구 | 김두현"
+  activeNav="research"
+>
+  <section class="page-hero">
+    <h1>
+      <BiSpan en="Research" ko="연구" />
+    </h1>
+    <p class="page-lead">
+      <BiSpan
+        en="Integrating antennas with heterogeneous materials and platforms, radar system architecture, and AI-driven design models."
+        ko="안테나를 중심으로 신소재·플랫폼 이종결합, 레이더 시스템 아키텍처, AI 기반 모델 설계를 융합하는 연구 방향을 정리합니다."
+      />
+    </p>
+  </section>
+
+  {TOPICS.map((topic) => {
+    const projects = RESEARCH_PROJECTS.filter((p) => p.topic === topic.slug);
+    return (
+      <section id={topic.slug} class="section" aria-labelledby={`res-${topic.slug}`}>
+        <div class="section-head">
+          <div>
+            <span class="index">{topic.index}</span>
+            <h2 id={`res-${topic.slug}`} style="margin-top: 4px;">
+              <BiSpan en={topic.title.en} ko={topic.title.ko} />
+            </h2>
+          </div>
+        </div>
+
+        <div
+          class="panel-cell"
+          style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center;"
+        >
+          <div style="color: var(--diagram);">
+            <EngineeringDiagrams kind={topic.slug} idPrefix={`res-${topic.slug}`} />
+          </div>
+          <div>
+            <p class="summary" style="margin-top: 0; font-size: 14.5px; color: var(--ink);">
+              <BiSpan en={topic.summary.en} ko={topic.summary.ko} />
+            </p>
+            <p class="summary" style="margin-top: 10px;">
+              <BiSpan en={topic.scope.en} ko={topic.scope.ko} />
+            </p>
+          </div>
+        </div>
+
+        {projects.length > 0 ? (
+          <div class="rows" style="margin-top: 20px;">
+            {projects.map((proj) => (
+              <div class="entry" style="grid-template-columns: 120px minmax(0, 1fr) auto;">
+                <span class="entry-meta">
+                  <span class="date">
+                    <BiSpan en={proj.period.en} ko={proj.period.ko} />
+                  </span>
+                  <span class="draft">
+                    <BiSpan en={proj.status.en} ko={proj.status.ko} />
+                  </span>
+                </span>
+                <div>
+                  <div class="entry-name">
+                    <BiSpan en={proj.title.en} ko={proj.title.ko} />
+                  </div>
+                  <p class="summary" style="margin-top: 4px;">
+                    <BiSpan en={proj.summary.en} ko={proj.summary.ko} />
+                  </p>
+                </div>
+                <span class="tag">{proj.tags.join(' · ')}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="mono-meta" style="margin-top: 16px;">
+            <BiSpan
+              en="Project records for this pillar will be added in src/data/research.ts."
+              ko="이 주제의 세부 프로젝트 기록은 추후 src/data/research.ts에 추가될 예정입니다."
+            />
+          </p>
+        )}
+      </section>
+    );
+  })}
+</BaseLayout>

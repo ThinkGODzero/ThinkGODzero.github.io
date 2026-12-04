@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import ArchiveRow from '@/components/ArchiveRow.astro';
+import { STUDY_SUBJECTS } from '@/i18n/locale';
+import { getAllBlogGroups } from '@/lib/blog';
+
+const allPosts = await getAllBlogGroups();
+---
+
+<BaseLayout
+  titleEn="Blog | Duhyeon Kim"
+  titleKo="블로그 | 김두현"
+  activeNav="blog"
+>
+  <section class="page-hero">
+    <h1>
+      <BiSpan en="Blog" ko="블로그" />
+    </h1>
+    <p class="page-lead">
+      <BiSpan
+        en="Bilingual Study Archive derivations and Insight Archive essays. Toggle EN / KR anytime — every entry switches cleanly in place."
+        ko="기초 이론을 정리하는 Study Archive와 연구 단상을 기록하는 Insight Archive입니다. 우측 상단 EN / KR 버튼으로 모든 글의 언어를 바로 전환할 수 있습니다."
+      />
+    </p>
+
+    <div class="filter-bar" role="group" aria-label="Filter archive">
+      <button type="button" class="filter-pill" data-blog-filter="all" aria-pressed="true">
+        <BiSpan en="All writing" ko="전체 글" />
+      </button>
+      <button type="button" class="filter-pill" data-blog-filter="study" aria-pressed="false">
+        <BiSpan en="Study Archive" ko="공부 노트" />
+      </button>
+      <button type="button" class="filter-pill" data-blog-filter="insight" aria-pressed="false">
+        <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
+      </button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="quick-hub-heading">
+    <div class="section-head">
+      <h2 id="quick-hub-heading">
+        <BiSpan en="Dedicated Archives" ko="전용 아카이브 바로가기" />
+      </h2>
+    </div>
+
+    <div class="filter-bar" style="margin-top:0;">
+      <a class="filter-pill" href="/study">
+        <BiSpan en="Study Archive Hub" ko="Study Archive 전체" />
+      </a>
+      {STUDY_SUBJECTS.map((s) => (
+        <a class="filter-pill" href={`/study/${s.slug}`}>
+          <BiSpan en={s.title.en} ko={s.title.ko} />
+        </a>
+      ))}
+      <a class="filter-pill" href="/insights">
+        <BiSpan en="Insight Archive →" ko="Insight Archive →" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="blog-list-heading">
+    <div class="section-head">
+      <h2 id="blog-list-heading">
+        <BiSpan en="Entries" ko="전체 목록" />
+      </h2>
+      <span class="mono-meta">
+        <BiSpan en={`${allPosts.length} entries`} ko={`총 ${allPosts.length}편`} />
+      </span>
+    </div>
+
+    <div class="rows" id="blog-rows">
+      {allPosts.map((group) => (
+        <ArchiveRow group={group} />
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = [...document.querySelectorAll('[data-blog-filter]')];
+      const rows = [...document.querySelectorAll('#blog-rows .entry')];
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.blogFilter || 'all';
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          rows.forEach((row) => {
+            row.hidden = mode !== 'all' && row.dataset.archive !== mode;
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BiSpan from '@/components/BiSpan.astro';
+import { PUBLICATIONS } from '@/data/publications';
+---
+
+<BaseLayout
+  titleEn="Publications | Duhyeon Kim"
+  titleKo="논문 | 김두현"
+  activeNav="publications"
+>
+  <section class="page-hero">
+    <h1>
+      <BiSpan en="Publications" ko="논문 및 학술 활동" />
+    </h1>
+    <p class="page-lead">
+      <BiSpan
+        en="Journal articles, conference proceedings, preprints, and patents."
+        ko="학술지 논문, 학회 발표, 프리프린트 및 특허 기록을 모아두는 공간입니다."
+      />
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="pub-list-heading">
+    <div class="section-head">
+      <h2 id="pub-list-heading">
+        <BiSpan en="Records" ko="목록" />
+      </h2>
+      <span class="mono-meta">
+        <BiSpan en={`${PUBLICATIONS.length} items`} ko={`총 ${PUBLICATIONS.length}건`} />
+      </span>
+    </div>
+
+    {PUBLICATIONS.length > 0 ? (
+      <div class="rows">
+        {PUBLICATIONS.map((pub) => (
+          <div class="entry" style="grid-template-columns: 76px minmax(0, 1fr) auto;">
+            <span class="date">{pub.year}</span>
+            <div>
+              <div class="entry-name">
+                <BiSpan en={pub.title.en} ko={pub.title.ko} />
+              </div>
+              <p class="summary" style="margin-top: 4px;">
+                {pub.authors} — <BiSpan en={pub.venue.en} ko={pub.venue.ko} />
+              </p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              {pub.pdfUrl && (
+                <a class="filter-pill" href={pub.pdfUrl} target="_blank" rel="noopener noreferrer">
+                  PDF
+                </a>
+              )}
+              {pub.doi && (
+                <a class="filter-pill" href={pub.doi} target="_blank" rel="noopener noreferrer">
+                  DOI
+                </a>
+              )}
+              {pub.codeUrl && (
+                <a class="filter-pill" href={pub.codeUrl} target="_blank" rel="noopener noreferrer">
+                  Code
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="panel-cell">
+        <p class="summary" style="margin-top: 0;">
+          <BiSpan
+            en="Publication records are ready to be populated in src/data/publications.ts."
+            ko="논문 및 학회 기록은 준비되는 대로 src/data/publications.ts에 추가할 수 있도록 구성되어 있습니다."
+          />
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>
