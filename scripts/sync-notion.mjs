@@ -173,9 +173,16 @@ async function main() {
   } while (cursor);
 
   console.log(`[sync-notion] Found ${pages.length} published page(s) in Notion.`);
-  if (pages.length === 0) return;
 
   fs.mkdirSync(BLOG_DIR, { recursive: true });
+
+  // Mirror mode: replace local blog MDX files with ONLY the Published pages from Notion
+  // so unchecking Published or deleting a row in Notion removes it from the website.
+  for (const file of fs.readdirSync(BLOG_DIR)) {
+    if (file.endsWith('.mdx') || file.endsWith('.md')) {
+      fs.unlinkSync(path.join(BLOG_DIR, file));
+    }
+  }
 
   for (const page of pages) {
     const props = page.properties;
