@@ -67,12 +67,6 @@ for (const subject of STUDY_SUBJECTS) {
       <h2 id="topics-title">
         <BiSpan en="Explore the Topics" ko="연구 주제" />
       </h2>
-      <a class="section-ref" href="/research">
-        <BiSpan en="Research index" ko="연구 목록" />
-        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 15 15 5M5 5h10v10" />
-        </svg>
-      </a>
     </div>
 
     <div class="topics">
@@ -98,25 +92,22 @@ for (const subject of STUDY_SUBJECTS) {
         </a>
       ))}
     </div>
+
+    <div class="section-foot">
+      <a class="pill-btn" href="/research">
+        <BiSpan en="View more topics" ko="연구 주제 더보기" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 10h13m-5-5 5 5-5 5" />
+        </svg>
+      </a>
+    </div>
   </section>
 
   <section id="study" class="section" aria-labelledby="study-title">
     <div class="section-head">
-      <div class="section-title-group">
-        <a
-          class="section-plus"
-          href="/study"
-          aria-label="All study notes"
-          title="Study Archive"
-        >
-          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M10 4v12M4 10h12" />
-          </svg>
-        </a>
-        <h2 id="study-title">
-          <BiSpan en="Study Archive" ko="공부 노트" />
-        </h2>
-      </div>
+      <h2 id="study-title">
+        <BiSpan en="Study Archive" ko="공부 노트" />
+      </h2>
     </div>
 
     <div class="studies">
@@ -144,6 +135,15 @@ for (const subject of STUDY_SUBJECTS) {
         );
       })}
     </div>
+
+    <div class="section-foot">
+      <a class="pill-btn" href="/study">
+        <BiSpan en="View more study notes" ko="공부 노트 더보기" />
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 10h13m-5-5 5 5-5 5" />
+        </svg>
+      </a>
+    </div>
   </section>
 
   <section id="insights" class="section" aria-labelledby="insight-title">
@@ -151,12 +151,6 @@ for (const subject of STUDY_SUBJECTS) {
       <h2 id="insight-title">
         <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
       </h2>
-      <a class="section-ref" href="/insights">
-        <BiSpan en="All insights" ko="전체 인사이트" />
-        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 15 15 5M5 5h10v10" />
-        </svg>
-      </a>
     </div>
 
     <div class="glass-sheet">

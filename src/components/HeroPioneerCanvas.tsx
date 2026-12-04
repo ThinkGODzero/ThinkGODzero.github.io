@@ -23,6 +23,7 @@ export default function HeroPioneerCanvas() {
       blueMetal: token('blue-metal'),
       substrate: token('substrate'),
       substrateEdge: token('substrate-edge'),
+      substrateLattice: token('substrate-lattice'),
       copper: token('copper'),
       blue: token('blue'),
       sky: token('sky'),
@@ -304,8 +305,8 @@ export default function HeroPioneerCanvas() {
             const a = Math.PI / 6 + (j * tau) / 6;
             return project(x + r * Math.cos(a), y + r * Math.sin(a), -19);
           });
-          drawPath(ink!, corners, colors.violet, 0.6, 0.38, null, true);
-          if ((row + col) % 3 === 0) dot(ink!, corners[2], 0.9, colors.violet, 0.55);
+          drawPath(ink!, corners, colors.substrateLattice || colors.violet, 0.65, 0.42, null, true);
+          if ((row + col) % 3 === 0) dot(ink!, corners[2], 0.95, colors.substrateLattice || colors.violet, 0.58);
         }
       }
 
@@ -322,7 +323,7 @@ export default function HeroPioneerCanvas() {
         // Plated via barrel rising from hetero-substrate to top RF layer
         drawPath(ink!, [via.bottom, via.top], colors.copper, 2.2, 0.72);
         drawPath(ink!, [via.bottom, via.top], colors.gold, 0.85, 0.62);
-        annularPad(ink!, via.bottom, 3.1, colors.violet, 0.65, colors.substrate);
+        annularPad(ink!, via.bottom, 3.1, colors.substrateLattice || colors.violet, 0.68, colors.substrate);
         annularPad(ink!, via.top, 2.9, colors.gold, 0.78, colors.boardEdge);
       }
 
@@ -492,7 +493,7 @@ export default function HeroPioneerCanvas() {
         // Launch glow on lower hetero-substrate pad & landing glow on top RF pad
         const bottomLevel = excitation(center, spread);
         if (bottomLevel > 0.05) {
-          annularPad(ctx!, via.bottom, 3.4, colors.returnViolet, 0.72 * bottomLevel);
+          annularPad(ctx!, via.bottom, 3.4, colors.substrateLattice || colors.returnViolet, 0.78 * bottomLevel);
         }
         const topLevel = excitation(center - 1, spread);
         if (topLevel > 0.05) {

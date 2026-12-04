@@ -713,10 +713,10 @@ h3 {
   --study-glow: var(--glow-violet);
   position: relative;
   display: grid;
-  grid-template-columns: 106px minmax(0, 1fr);
+  grid-template-columns: 98px minmax(0, 1fr);
   align-items: center;
   gap: 24px;
-  min-height: 152px;
+  min-height: 146px;
   padding: 24px 28px;
   border-radius: var(--panel-radius);
   background: var(--glass-panel-bg);
@@ -777,14 +777,20 @@ h3 {
   transform: translateY(-50%) scale(1.08);
 }
 
-/* Bloch-sphere-inspired translucent glass orb */
+.optical-svg .secondary-wave {
+  stroke: currentColor;
+  opacity: 0.34;
+  stroke-width: 1.05;
+}
+
+/* Bloch-sphere-inspired translucent optical lens medallion */
 .study-orb {
   position: relative;
   z-index: 1;
-  width: 106px;
-  height: 106px;
+  width: 98px;
+  height: 98px;
   border-radius: var(--pill);
-  padding: 16px;
+  padding: 12px;
   display: grid;
   place-items: center;
   background: var(--orb-bg);
@@ -792,15 +798,6 @@ h3 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 32px -12px var(--study-glow);
   color: var(--study-accent);
   transition: border-color 0.24s ease-out, transform 0.28s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-.study-orb::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border-radius: var(--pill);
-  border: 1px dashed var(--orb-ring-inner);
-  pointer-events: none;
 }
 
 .study:hover .study-orb {
@@ -812,7 +809,7 @@ h3 {
   width: 100%;
   height: 100%;
   color: var(--study-accent);
-  filter: drop-shadow(0 0 10px var(--study-glow));
+  filter: drop-shadow(0 0 9px var(--study-glow));
 }
 
 .study-body {

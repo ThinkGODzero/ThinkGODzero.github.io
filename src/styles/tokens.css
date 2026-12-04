@@ -83,8 +83,9 @@
   --board: #101320;
   --board-edge: #1c2033;
   --copper: #9b7a4b;
-  --substrate: #191529;
-  --substrate-edge: #2c2644;
+  --substrate: #0d1a1f;
+  --substrate-edge: #1d353e;
+  --substrate-lattice: #4db8ae;
   --signal: #f1f0ff;
   --diagram: #b3a6ff;
   --construction: rgba(236, 238, 246, 0.22);
