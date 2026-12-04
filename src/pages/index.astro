@@ -159,10 +159,12 @@ for (const subject of STUDY_SUBJECTS) {
       </a>
     </div>
 
-    <div class="rows">
-      {latestInsights.map((group) => (
-        <ArchiveRow group={group} />
-      ))}
+    <div class="glass-sheet">
+      <div class="rows">
+        {latestInsights.map((group) => (
+          <ArchiveRow group={group} />
+        ))}
+      </div>
     </div>
 
     <div class="section-foot">

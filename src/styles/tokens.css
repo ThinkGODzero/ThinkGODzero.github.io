@@ -1,88 +1,112 @@
-/* Hallmark | custom technical editorial | signature: four research threads meet at one antenna feedpoint. */
-/* Critique: preserve the breathing room around the field drawing and the reading measure of both scripts. */
+/* Hallmark | optical precision instrument | signature: top-lit frosted glass over an indigo-obsidian research canvas. */
+/* Critique: keep 85% of the viewport calm dark space; reserve luminance for the primary key and active optical diagrams. */
 @import "tailwindcss";
 
 :root {
   color-scheme: dark;
-  --canvas: #050a0e;
-  --surface: #091117;
-  --raised: #0e1922;
-  --ink: #f1f5f9;
-  --slate: #94a3b8;
-  --muted: #64748b;
-  --caption: #95a7b6;
-  --accent: #2dd4bf;
-  --accent-text: #8ad9cb;
-  --button: #ace8dc;
-  --on-button: #102b29;
 
+  /* Cool obsidian-indigo canvas & 4-tier alabaster ink */
+  --canvas: #05060a;
+  --surface: rgba(255, 255, 255, 0.045);
+  --raised: rgba(255, 255, 255, 0.08);
+  --ink: #eceef6;
+  --slate: rgba(236, 238, 246, 0.62);
+  --muted: rgba(236, 238, 246, 0.42);
+  --caption: rgba(236, 238, 246, 0.56);
+
+  /* Dual-pole spectral accents (Quantum Violet + Cerulean Ice-Blue + Incandescent Core) */
+  --accent: #b3a6ff;
+  --accent-text: #c4baff;
+  --pole-a: #9c84ff;
+  --pole-b: #769cff;
+  --pole-core: #f1f0ff;
+
+  /* Single high-luminance silver-white focal CTA */
+  --key-bg: linear-gradient(180deg, #ffffff 0%, #dcdff0 100%);
+  --key-bg-hover: linear-gradient(180deg, #ffffff 0%, #ebedf8 100%);
+  --key-ink: #07080d;
+  --key-shadow: 0 10px 28px -10px rgba(179, 166, 255, 0.72);
+  --key-shadow-hover: 0 14px 34px -10px rgba(179, 166, 255, 0.92);
+
+  /* Selection & skip link */
+  --button: #dcdff0;
+  --on-button: #07080d;
+
+  /* Concentric radii & top-lit frosted glass materials */
   --pill: 9999px;
+  --panel-radius: 24px;
+  --media-radius: 16px;
+  --trough-radius: 14px;
+  --thumb-radius: 10px;
   --notice-radius: 16px;
-  --card-radius: 12px;
-  --glass-blur: blur(14px);
-  --glass-smoke: rgba(18, 30, 38, 0.88);
-  --glass-hover: #233640;
-  --glass-active: #30454e;
-  --glass-rim: rgba(176, 209, 221, 0.29);
-  --glass-rim-lit: rgba(194, 227, 233, 0.54);
-  --glass-reflection: inset 0 1px 0 rgba(230, 248, 250, 0.16);
-  --glass-sheen: linear-gradient(155deg, rgba(207, 238, 245, 0.09), transparent 58%);
-  --teal-glass: rgba(25, 83, 77, 0.88);
-  --teal-hover: #245f58;
-  --teal-ink: #dbfff4;
-  --teal-rim: rgba(135, 231, 209, 0.59);
-  --teal-sheen: linear-gradient(155deg, rgba(167, 255, 228, 0.19), transparent 65%);
-  --glass-feedback: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out;
 
-  --line: rgba(148, 179, 198, 0.14);
-  --line-strong: rgba(148, 179, 198, 0.31);
-  --dots: rgba(148, 179, 198, 0.17);
-  --hover: rgba(45, 212, 191, 0.045);
+  --glass-blur: blur(28px) saturate(150%);
+  --glass-panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.056) 0%, rgba(255, 255, 255, 0.022) 100%);
+  --glass-panel-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.082) 0%, rgba(255, 255, 255, 0.032) 100%);
+  --glass-rim-mask: linear-gradient(180deg, rgba(236, 238, 246, 0.21) 0%, rgba(236, 238, 246, 0.08) 38%, rgba(236, 238, 246, 0.03) 100%);
+  --glass-rim-mask-lit: linear-gradient(180deg, rgba(236, 238, 246, 0.34) 0%, rgba(179, 166, 255, 0.16) 45%, rgba(236, 238, 246, 0.05) 100%);
+  --glass-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.62);
 
-  --blue: #38bdf8;
-  --violet: #a78bfa;
-  --gold: #e0a958;
-  --rose: #c06c9a;
-  --sky: #8bdcff;
-  --ice: #d2f3ff;
-  --return-violet: #b39ceb;
-  --gold-crest: #ffdb98;
+  --glass-smoke: rgba(255, 255, 255, 0.05);
+  --glass-hover: rgba(255, 255, 255, 0.095);
+  --glass-active: rgba(255, 255, 255, 0.125);
+  --glass-rim: rgba(236, 238, 246, 0.14);
+  --glass-rim-lit: rgba(236, 238, 246, 0.28);
+  --glass-reflection: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  --glass-feedback: background-color 0.2s cubic-bezier(0.22, 0.8, 0.24, 1), border-color 0.2s ease-out, color 0.18s ease-out, box-shadow 0.22s ease-out;
 
-  --blue-metal: #172a36;
-  --board: #13262c;
-  --board-edge: #1f343a;
-  --copper: #9f7949;
-  --substrate: #211f2d;
-  --substrate-edge: #343144;
-  --signal: #bbded6;
-  --diagram: #81bcb7;
-  --construction: #495e69;
-
+  /* Hairlines & ambient atmospheric washes */
+  --line: rgba(236, 238, 246, 0.08);
+  --line-strong: rgba(236, 238, 246, 0.16);
+  --dots: rgba(236, 238, 246, 0.13);
+  --hover: rgba(255, 255, 255, 0.04);
+  --header: rgba(5, 6, 10, 0.72);
   --clear: transparent;
-  --header: rgba(5, 10, 14, 0.94);
-  --shade: rgba(5, 10, 14, 0.84);
-  --media-vignette: rgba(5, 10, 14, 0.92);
+  --mask-solid: #ffffff;
 
-  /* Sculpted borderless depth & orbital medallion tokens */
-  --surface-glow: linear-gradient(165deg, rgba(16, 29, 38, 0.72) 0%, rgba(7, 14, 19, 0.42) 60%, rgba(5, 10, 14, 0.15) 100%);
-  --surface-glow-hover: linear-gradient(165deg, rgba(22, 41, 52, 0.86) 0%, rgba(9, 19, 26, 0.58) 65%, rgba(5, 10, 14, 0.22) 100%);
-  --rim-fade: linear-gradient(90deg, transparent 0%, rgba(176, 209, 221, 0.24) 22%, rgba(224, 247, 244, 0.42) 50%, rgba(176, 209, 221, 0.24) 78%, transparent 100%);
-  --pedestal-arc: linear-gradient(90deg, transparent 0%, rgba(138, 217, 203, 0.12) 25%, rgba(224, 169, 88, 0.42) 50%, rgba(138, 217, 203, 0.12) 75%, transparent 100%);
-  --orb-bg: radial-gradient(circle at 32% 28%, rgba(26, 44, 56, 0.92), rgba(7, 13, 18, 0.96) 72%);
-  --orb-ring-outer: rgba(148, 179, 198, 0.2);
-  --orb-ring-inner: rgba(148, 179, 198, 0.12);
-  --glow-cyan: rgba(45, 212, 191, 0.22);
-  --glow-blue: rgba(56, 189, 248, 0.22);
-  --glow-gold: rgba(224, 169, 88, 0.24);
-  --glow-violet: rgba(167, 139, 250, 0.24);
+  --ambient-a: radial-gradient(circle at 18% 12%, rgba(156, 132, 255, 0.13), transparent 46%);
+  --ambient-b: radial-gradient(circle at 82% 24%, rgba(118, 156, 255, 0.11), transparent 48%);
+  --ambient-c: radial-gradient(circle at 50% 82%, rgba(156, 132, 255, 0.07), transparent 52%);
 
-  --display: "Space Grotesk", "Pretendard Variable", "Segoe UI", sans-serif;
+  /* Hero canvas & hardware diagram tokens (tuned to obsidian-indigo + dual-pole + physical gold RF) */
+  --blue: #769cff;
+  --violet: #9c84ff;
+  --gold: #dfb269;
+  --rose: #9c84ff;
+  --sky: #b6ccff;
+  --ice: #f1f0ff;
+  --return-violet: #b3a6ff;
+  --gold-crest: #ffe2a8;
+
+  --blue-metal: #141827;
+  --board: #101320;
+  --board-edge: #1c2033;
+  --copper: #9b7a4b;
+  --substrate: #191529;
+  --substrate-edge: #2c2644;
+  --signal: #f1f0ff;
+  --diagram: #b3a6ff;
+  --construction: rgba(236, 238, 246, 0.22);
+
+  /* Optical sphere medallions & pedestal light */
+  --pedestal-arc: linear-gradient(90deg, transparent 0%, rgba(156, 132, 255, 0.18) 25%, rgba(241, 240, 255, 0.45) 50%, rgba(118, 156, 255, 0.22) 75%, transparent 100%);
+  --orb-bg: radial-gradient(circle at 33% 22%, rgba(236, 238, 246, 0.16) 0%, rgba(22, 24, 38, 0.85) 38%, rgba(7, 8, 14, 0.96) 100%);
+  --orb-ring-outer: rgba(236, 238, 246, 0.16);
+  --orb-ring-inner: rgba(236, 238, 246, 0.09);
+  --glow-cyan: rgba(118, 156, 255, 0.28);
+  --glow-blue: rgba(118, 156, 255, 0.30);
+  --glow-gold: rgba(223, 178, 105, 0.24);
+  --glow-violet: rgba(156, 132, 255, 0.30);
+
+  /* Typography — Geologica (open geometric display) + Inter (cv11 UI/body) + Pretendard (Korean) */
+  --display: "Geologica", "Pretendard Variable", "Segoe UI", sans-serif;
   --body: "Inter", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --korean: "Pretendard Variable", "Inter", "Malgun Gothic", sans-serif;
   --mono: "JetBrains Mono", "Pretendard Variable", Consolas, monospace;
 
   --frame: 1200px;
-  --inset: clamp(22px, 4.2vw, 58px);
+  --inset: clamp(22px, 4.2vw, 56px);
   --rule: 1px solid var(--line);
-  --dots-grid: radial-gradient(circle, var(--dots) 0.7px, var(--clear) 0.9px);
+  --dots-grid: radial-gradient(circle, var(--dots) 0.65px, var(--clear) 0.95px);
 }

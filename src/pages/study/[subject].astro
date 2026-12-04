@@ -75,10 +75,12 @@ const notes = await getStudyGroups(subject.slug);
     </div>
 
     {notes.length > 0 ? (
-      <div class="rows">
-        {notes.map((group) => (
-          <ArchiveRow group={group} />
-        ))}
+      <div class="glass-sheet">
+        <div class="rows">
+          {notes.map((group) => (
+            <ArchiveRow group={group} />
+          ))}
+        </div>
       </div>
     ) : (
       <div class="panel-cell">

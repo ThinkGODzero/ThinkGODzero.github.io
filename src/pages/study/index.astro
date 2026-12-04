@@ -77,10 +77,12 @@ const studyGroups = await getStudyGroups();
       </span>
     </div>
 
-    <div class="rows">
-      {studyGroups.map((group) => (
-        <ArchiveRow group={group} />
-      ))}
+    <div class="glass-sheet">
+      <div class="rows">
+        {studyGroups.map((group) => (
+          <ArchiveRow group={group} />
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -32,6 +32,9 @@ export default function HeroPioneerCanvas() {
       gold: token('gold'),
       goldCrest: token('gold-crest'),
       accent: token('accent'),
+      poleA: token('pole-a'),
+      poleB: token('pole-b'),
+      poleCore: token('pole-core'),
       rose: token('rose'),
       signal: token('signal'),
       construction: token('construction'),
@@ -538,9 +541,9 @@ export default function HeroPioneerCanvas() {
 
     function wavefronts(cycles: number, feedEnergy: number) {
       const blend = ctx!.createLinearGradient(0, 224, 0, 86);
-      blend.addColorStop(0, colors.rose);
-      blend.addColorStop(0.48, colors.rose);
-      blend.addColorStop(1, colors.accent);
+      blend.addColorStop(0, colors.poleA || colors.rose);
+      blend.addColorStop(0.52, colors.poleCore || colors.ice);
+      blend.addColorStop(1, colors.poleB || colors.accent);
       for (const { delay } of branches) {
         for (let i = 0; i < 11; i++) {
           const u = ((i + cycles - delay + 11) % 11) / 11;

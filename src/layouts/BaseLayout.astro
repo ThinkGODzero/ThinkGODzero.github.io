@@ -33,7 +33,7 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link
       rel="stylesheet"
@@ -59,6 +59,7 @@ const {
     </script>
   </head>
   <body id="top">
+    <div class="optical-backdrop" aria-hidden="true"></div>
     <a class="skip" href="#main">
       <BiSpan en="Skip to content" ko="본문으로 건너뛰기" />
     </a>
@@ -81,7 +82,7 @@ const {
           <BiSpan en={SITE.brand.en} ko={SITE.brand.ko} />
         </a>
 
-        <nav aria-label="Main navigation">
+        <nav class="nav-trough" aria-label="Main navigation">
           <a href="/research" aria-current={activeNav === 'research' ? 'page' : undefined}>
             <BiSpan en="Research" ko="연구" />
           </a>
@@ -96,13 +97,16 @@ const {
           </a>
         </nav>
 
-        <div class="lang" role="group" aria-label="Language switch">
-          <button type="button" lang="en" data-lang-btn="en" aria-label="English" aria-pressed="true">
-            EN
-          </button>
-          <button type="button" lang="ko" data-lang-btn="ko" aria-label="한국어" aria-pressed="false">
-            KR
-          </button>
+        <div class="lang-wrap">
+          <div class="lang" role="group" aria-label="Language switch">
+            <span class="lang-thumb" aria-hidden="true"></span>
+            <button type="button" lang="en" data-lang-btn="en" aria-label="English" aria-pressed="true">
+              EN
+            </button>
+            <button type="button" lang="ko" data-lang-btn="ko" aria-label="한국어" aria-pressed="false">
+              KR
+            </button>
+          </div>
         </div>
       </div>
     </header>

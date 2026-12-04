@@ -62,10 +62,12 @@ const filters = [
       </span>
     </div>
 
-    <div class="rows" id="insight-rows">
-      {insights.map((group) => (
-        <ArchiveRow group={group} />
-      ))}
+    <div class="glass-sheet">
+      <div class="rows" id="insight-rows">
+        {insights.map((group) => (
+          <ArchiveRow group={group} />
+        ))}
+      </div>
     </div>
 
     <p class="summary" id="insight-empty" hidden style="margin-top:20px;">

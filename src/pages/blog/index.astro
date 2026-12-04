@@ -69,10 +69,12 @@ const allPosts = await getAllBlogGroups();
       </span>
     </div>
 
-    <div class="rows" id="blog-rows">
-      {allPosts.map((group) => (
-        <ArchiveRow group={group} />
-      ))}
+    <div class="glass-sheet">
+      <div class="rows" id="blog-rows">
+        {allPosts.map((group) => (
+          <ArchiveRow group={group} />
+        ))}
+      </div>
     </div>
   </section>
 
