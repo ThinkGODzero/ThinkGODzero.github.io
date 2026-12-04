@@ -56,28 +56,27 @@ const lobeGradId = `${idPrefix}-lobe-fill`;
 {kind === 'microwave-theory' && (
   <svg class="drawing optical-svg" aria-hidden="true" viewBox="0 0 80 80">
     <defs>
-      <clipPath id={smithId}>
-        <circle cx="40" cy="40" r="28" />
-      </clipPath>
+      <radialGradient id={smithId} cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="currentColor" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="currentColor" stop-opacity="0.04" />
+      </radialGradient>
     </defs>
-    {/* Clean concentric circular Smith chart */}
+    {/* Subtle outer reference ring */}
     <circle class="guide" cx="40" cy="40" r="28" />
-    <g clip-path={`url(#${smithId})`}>
-      <line class="guide" x1="12" y1="40" x2="68" y2="40" />
-      {/* Constant-resistance circles */}
-      <circle class="guide" cx="59" cy="40" r="9" />
-      <circle class="guide" cx="51" cy="40" r="17" />
-      <circle class="guide" cx="44" cy="40" r="24" />
-      {/* Constant-reactance arcs */}
-      <circle class="guide" cx="68" cy="24" r="16" />
-      <circle class="guide" cx="68" cy="56" r="16" />
-      <circle class="guide" cx="68" cy="6" r="34" />
-      <circle class="guide" cx="68" cy="74" r="34" />
-      {/* Luminous impedance matching trajectory */}
-      <path d="M22 49 Q34 25 54 25" />
-      <circle class="point" cx="22" cy="49" r="2.4" />
-      <circle class="point" cx="54" cy="25" r="2.4" />
-    </g>
+    {/* IC package pins (4 sides, 3 pins each) */}
+    <path
+      class="guide"
+      d="M32 18v7M40 18v7M48 18v7M32 55v7M40 55v7M48 55v7M18 32h7M18 40h7M18 48h7M55 32h7M55 40h7M55 48h7"
+    />
+    {/* RFIC / MMIC package body */}
+    <rect x="25" y="25" width="30" height="30" rx="5" fill={`url(#${smithId})`} />
+    {/* Inner die frame */}
+    <rect class="secondary-wave" x="30" y="30" width="20" height="20" rx="2.5" />
+    {/* Internal RF transmission / stub trace */}
+    <path d="M33 43h4l3-6 3 6h4" />
+    {/* RF input/output pad nodes */}
+    <circle class="point" cx="33" cy="43" r="1.9" />
+    <circle class="point" cx="47" cy="43" r="1.9" />
   </svg>
 )}
 
