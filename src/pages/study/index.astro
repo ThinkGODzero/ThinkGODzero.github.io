@@ -44,14 +44,19 @@ const studyGroups = await getStudyGroups();
       {STUDY_SUBJECTS.map((subject) => {
         const count = studyGroups.filter((g) => g.subject === subject.slug).length;
         return (
-          <a class="study" href={`/study/${subject.slug}`}>
-            <EngineeringDiagrams kind={subject.slug} idPrefix={`study-index-${subject.slug}`} />
-            <div>
-              <h3>
-                <BiSpan en={subject.title.en} ko={subject.title.ko} />
+          <a class="study" href={`/study/${subject.slug}`} data-accent={subject.accent}>
+            <div class="study-orb">
+              <EngineeringDiagrams kind={subject.slug} idPrefix={`study-index-${subject.slug}`} />
+            </div>
+            <div class="study-body">
+              <div class="study-top">
+                <span class="study-formula">{subject.formula}</span>
                 <span class="study-count">
                   <BiSpan en={`${count} ${count === 1 ? 'note' : 'notes'}`} ko={`${count}편`} />
                 </span>
+              </div>
+              <h3>
+                <BiSpan en={subject.title.en} ko={subject.title.ko} />
               </h3>
               <p class="summary">
                 <BiSpan en={subject.summary.en} ko={subject.summary.ko} />

@@ -61,7 +61,20 @@
   --clear: transparent;
   --header: rgba(5, 10, 14, 0.94);
   --shade: rgba(5, 10, 14, 0.84);
-  --media-vignette: rgba(9, 17, 23, 0.55);
+  --media-vignette: rgba(5, 10, 14, 0.92);
+
+  /* Sculpted borderless depth & orbital medallion tokens */
+  --surface-glow: linear-gradient(165deg, rgba(16, 29, 38, 0.72) 0%, rgba(7, 14, 19, 0.42) 60%, rgba(5, 10, 14, 0.15) 100%);
+  --surface-glow-hover: linear-gradient(165deg, rgba(22, 41, 52, 0.86) 0%, rgba(9, 19, 26, 0.58) 65%, rgba(5, 10, 14, 0.22) 100%);
+  --rim-fade: linear-gradient(90deg, transparent 0%, rgba(176, 209, 221, 0.24) 22%, rgba(224, 247, 244, 0.42) 50%, rgba(176, 209, 221, 0.24) 78%, transparent 100%);
+  --pedestal-arc: linear-gradient(90deg, transparent 0%, rgba(138, 217, 203, 0.12) 25%, rgba(224, 169, 88, 0.42) 50%, rgba(138, 217, 203, 0.12) 75%, transparent 100%);
+  --orb-bg: radial-gradient(circle at 32% 28%, rgba(26, 44, 56, 0.92), rgba(7, 13, 18, 0.96) 72%);
+  --orb-ring-outer: rgba(148, 179, 198, 0.2);
+  --orb-ring-inner: rgba(148, 179, 198, 0.12);
+  --glow-cyan: rgba(45, 212, 191, 0.22);
+  --glow-blue: rgba(56, 189, 248, 0.22);
+  --glow-gold: rgba(224, 169, 88, 0.24);
+  --glow-violet: rgba(167, 139, 250, 0.24);
 
   --display: "Space Grotesk", "Pretendard Variable", "Segoe UI", sans-serif;
   --body: "Inter", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

@@ -23,6 +23,8 @@ export interface TopicMeta {
 
 export interface StudySubjectMeta {
   slug: StudySubjectSlug;
+  accent: 'cyan' | 'blue' | 'gold' | 'violet';
+  formula: string;
   title: BiText;
   summary: BiText;
   lead: BiText;
@@ -83,6 +85,8 @@ export const TOPICS: TopicMeta[] = [
 export const STUDY_SUBJECTS: StudySubjectMeta[] = [
   {
     slug: 'electromagnetism',
+    accent: 'cyan',
+    formula: '∇ × E = −∂B/∂t',
     title: { en: 'Electromagnetism', ko: '전자기학' },
     summary: {
       en: 'How electric and magnetic fields evolve and couple.',
@@ -95,6 +99,8 @@ export const STUDY_SUBJECTS: StudySubjectMeta[] = [
   },
   {
     slug: 'antenna-theory',
+    accent: 'blue',
+    formula: 'AF(θ) · D(θ, φ)',
     title: { en: 'Antenna Theory', ko: '안테나 이론' },
     summary: {
       en: 'Radiation patterns, polarization, and directivity.',
@@ -107,6 +113,8 @@ export const STUDY_SUBJECTS: StudySubjectMeta[] = [
   },
   {
     slug: 'microwave-theory',
+    accent: 'gold',
+    formula: 'Γ = (z − 1) / (z + 1)',
     title: { en: 'Microwave Theory', ko: '마이크로파 이론' },
     summary: {
       en: 'Impedance, reflection, and matching on a Smith chart.',
@@ -119,6 +127,8 @@ export const STUDY_SUBJECTS: StudySubjectMeta[] = [
   },
   {
     slug: 'quantum-optics',
+    accent: 'violet',
+    formula: 'Ĥ = ħω(a†a + ½)',
     title: { en: 'Quantum Optics', ko: '양자광학' },
     summary: {
       en: 'Light confined in a cavity and its interaction with matter.',

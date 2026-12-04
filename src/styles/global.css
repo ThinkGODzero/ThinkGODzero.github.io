@@ -447,38 +447,59 @@ h3 {
   color: var(--ink);
 }
 
-/* Explore the Topics & Study Archive Grids */
-.topics,
-.studies {
-  display: grid;
-  border: var(--rule);
-  background: var(--surface);
-}
-
+/* Explore the Topics & Study Archive — Sculpted Borderless Depth */
 .topics {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .topic {
-  display: block;
-  padding: 18px 24px 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 26px;
   min-width: 0;
-  transition: background-color 0.16s ease-out;
+  border-radius: 24px;
+  background: var(--surface-glow);
+  transition: transform 0.28s ease-out, background 0.28s ease-out;
 }
 
-.topic:hover,
-.study:hover {
-  background: var(--hover);
+/* Fading specular top-arc rim (no harsh 4-sided rectangle box) */
+.topic::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 0;
+  height: 1px;
+  background: var(--rim-fade);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 0.24s ease-out;
 }
 
-.topic + .topic,
-.study:nth-child(even) {
-  border-left: var(--rule);
+.topic:hover {
+  background: var(--surface-glow-hover);
+  transform: translateY(-3px);
+}
+
+.topic:hover::before {
+  opacity: 1;
 }
 
 .index {
   color: var(--accent-text);
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--pill);
+  border: 1px solid var(--orb-ring-outer);
+  background: var(--orb-bg);
+  font-size: 11px;
+  letter-spacing: 0.02em;
 }
 
 .topic svg {
@@ -492,11 +513,10 @@ h3 {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  margin: 12px 0 16px;
+  margin: 8px 0 18px;
   overflow: hidden;
-  border-radius: 10px;
-  background: var(--canvas);
-  border: var(--rule);
+  border-radius: 18px;
+  background: var(--clear);
 }
 
 .topic-media img {
@@ -504,19 +524,31 @@ h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease-out;
+  -webkit-mask-image: radial-gradient(ellipse 86% 84% at 50% 48%, var(--ink) 54%, var(--clear) 100%);
+  mask-image: radial-gradient(ellipse 86% 84% at 50% 48%, var(--ink) 54%, var(--clear) 100%);
+  transition: transform 0.42s ease-out;
 }
 
 .topic:hover .topic-media img {
-  transform: scale(1.035);
+  transform: scale(1.045);
 }
 
+/* Subtle curved luminous pedestal line beneath each 3D hardware render */
 .topic-media::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 16%;
+  right: 16%;
+  bottom: 4px;
+  height: 1px;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, var(--clear) 58%, var(--media-vignette) 100%);
+  background: var(--pedestal-arc);
+  opacity: 0.72;
+  transition: opacity 0.28s ease-out;
+}
+
+.topic:hover .topic-media::after {
+  opacity: 1;
 }
 
 .topic-media--research {
@@ -525,8 +557,8 @@ h3 {
 
 .research-pillar-card {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px;
   align-items: center;
 }
 
@@ -548,25 +580,25 @@ h3 {
 .drawing {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.15;
+  stroke-width: 1.35;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .drawing .guide {
   stroke: var(--construction);
-  stroke-width: 0.7;
+  stroke-width: 0.75;
 }
 
 .drawing .hidden-line {
   stroke: var(--construction);
-  stroke-width: 0.8;
+  stroke-width: 0.85;
   stroke-dasharray: 3 4;
 }
 
 .drawing .metal {
   fill: var(--board);
-  stroke: var(--diagram);
+  stroke: currentColor;
 }
 
 .drawing .substrate {
@@ -580,7 +612,7 @@ h3 {
 }
 
 .drawing .point {
-  fill: var(--accent-text);
+  fill: currentColor;
   stroke: none;
 }
 
@@ -594,40 +626,165 @@ h3 {
   font: 14px var(--mono);
 }
 
+/* Study Archive — Borderless Floating Aerospace Modules + Double-Ring Orbital Medallions */
 .studies {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .study {
+  --study-accent: var(--accent);
+  --study-glow: var(--glow-cyan);
+  position: relative;
   display: grid;
-  grid-template-columns: 94px minmax(0, 1fr);
+  grid-template-columns: 108px minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
-  min-height: 136px;
-  padding: 24px;
-  transition: background-color 0.16s ease-out;
+  gap: 24px;
+  min-height: 158px;
+  padding: 26px 28px;
+  border-radius: 26px;
+  background: var(--surface-glow);
+  overflow: hidden;
+  transition: transform 0.26s ease-out, background 0.26s ease-out;
 }
 
-.study:nth-child(n + 3) {
-  border-top: var(--rule);
+.study[data-accent="cyan"] {
+  --study-accent: var(--accent);
+  --study-glow: var(--glow-cyan);
 }
 
-.study svg {
+.study[data-accent="blue"] {
+  --study-accent: var(--blue);
+  --study-glow: var(--glow-blue);
+}
+
+.study[data-accent="gold"] {
+  --study-accent: var(--gold);
+  --study-glow: var(--glow-gold);
+}
+
+.study[data-accent="violet"] {
+  --study-accent: var(--violet);
+  --study-glow: var(--glow-violet);
+}
+
+/* Soft variable-luminance top rim + localized ambient light wash behind medallion */
+.study::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--clear) 0%, var(--orb-ring-outer) 24%, var(--study-accent) 50%, var(--orb-ring-outer) 76%, var(--clear) 100%);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.26s ease-out;
+}
+
+.study::after {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  transform: translateY(-50%);
+  border-radius: var(--pill);
+  background: radial-gradient(circle, var(--study-glow) 0%, var(--clear) 68%);
+  opacity: 0.52;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.study:hover {
+  background: var(--surface-glow-hover);
+  transform: translateY(-3px);
+}
+
+.study:hover::before {
+  opacity: 0.95;
+}
+
+.study:hover::after {
+  opacity: 0.95;
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Concentric double-ring circular dark-glass medallion (Dribbble inspiration) */
+.study-orb {
+  position: relative;
+  z-index: 1;
+  width: 108px;
+  height: 108px;
+  border-radius: var(--pill);
+  padding: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--orb-bg);
+  border: 1px solid var(--orb-ring-outer);
+  box-shadow: inset 0 1px 0 var(--glass-rim);
+  color: var(--study-accent);
+  transition: border-color 0.26s ease-out, transform 0.28s ease-out;
+}
+
+.study-orb::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: var(--pill);
+  border: 1px dashed var(--orb-ring-inner);
+  pointer-events: none;
+}
+
+.study:hover .study-orb {
+  border-color: var(--study-accent);
+  transform: scale(1.04);
+}
+
+.study-orb svg {
   width: 100%;
-  color: var(--diagram);
+  height: 100%;
+  color: var(--study-accent);
+  filter: drop-shadow(0 0 8px var(--study-glow));
 }
 
-.study h3 {
-  font-size: 20px;
+.study-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.study-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.study-formula {
+  font: 400 11px/1.2 var(--mono);
+  color: var(--study-accent);
+  opacity: 0.9;
+  letter-spacing: 0.01em;
+}
+
+.study h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
 }
 
 .study-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  border: 1px solid var(--orb-ring-outer);
+  background: var(--glass-smoke);
   font: 400 11px/1 var(--mono);
-  color: var(--accent-text);
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -876,9 +1033,22 @@ h3 {
 }
 
 .panel-cell {
-  border: var(--rule);
-  background: var(--surface);
+  position: relative;
+  border-radius: 24px;
+  background: var(--surface-glow);
   padding: 28px;
+}
+
+.panel-cell::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  background: var(--rim-fade);
+  opacity: 0.65;
+  pointer-events: none;
 }
 
 /* Footer */
@@ -943,8 +1113,14 @@ footer strong {
     padding-inline: 16px;
   }
   .study {
-    grid-template-columns: 70px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px;
+  }
+  .study-orb {
+    width: 86px;
+    height: 86px;
+    padding: 12px;
   }
   .cv-block {
     grid-template-columns: minmax(0, 1fr);
@@ -1032,23 +1208,16 @@ footer strong {
     position: relative;
     padding: 20px;
   }
-  .topic svg {
-    height: 111px;
-    margin: 0 0 4px;
-  }
-  .topic + .topic,
-  .study:nth-child(even) {
-    border-left: 0;
-  }
-  .topic + .topic,
-  .study + .study {
-    border-top: var(--rule);
-  }
   .study {
-    min-height: 112px;
-    grid-template-columns: 69px minmax(0, 1fr);
-    padding: 16px;
+    min-height: 124px;
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 20px;
     gap: 16px;
+  }
+  .study-orb {
+    width: 84px;
+    height: 84px;
+    padding: 12px;
   }
   .entry {
     grid-template-columns: minmax(0, 1fr) auto 14px;
