@@ -49,15 +49,14 @@ const studyGroups = await getStudyGroups();
               <EngineeringDiagrams kind={subject.slug} idPrefix={`study-index-${subject.slug}`} />
             </div>
             <div class="study-body">
-              <div class="study-top">
-                <span class="study-formula">{subject.formula}</span>
+              <div class="study-head-row">
+                <h3>
+                  <BiSpan en={subject.title.en} ko={subject.title.ko} />
+                </h3>
                 <span class="study-count">
                   <BiSpan en={`${count} ${count === 1 ? 'note' : 'notes'}`} ko={`${count}편`} />
                 </span>
               </div>
-              <h3>
-                <BiSpan en={subject.title.en} ko={subject.title.ko} />
-              </h3>
               <p class="summary">
                 <BiSpan en={subject.summary.en} ko={subject.summary.ko} />
               </p>

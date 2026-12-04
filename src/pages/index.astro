@@ -102,15 +102,21 @@ for (const subject of STUDY_SUBJECTS) {
 
   <section id="study" class="section" aria-labelledby="study-title">
     <div class="section-head">
-      <h2 id="study-title">
-        <BiSpan en="Study Archive" ko="공부 노트" />
-      </h2>
-      <a class="section-ref" href="/study">
-        <BiSpan en="All study notes" ko="전체 공부 노트" />
-        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 15 15 5M5 5h10v10" />
-        </svg>
-      </a>
+      <div class="section-title-group">
+        <a
+          class="section-plus"
+          href="/study"
+          aria-label="All study notes"
+          title="Study Archive"
+        >
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 4v12M4 10h12" />
+          </svg>
+        </a>
+        <h2 id="study-title">
+          <BiSpan en="Study Archive" ko="공부 노트" />
+        </h2>
+      </div>
     </div>
 
     <div class="studies">
@@ -122,15 +128,14 @@ for (const subject of STUDY_SUBJECTS) {
               <EngineeringDiagrams kind={subject.slug} idPrefix={`home-${subject.slug}`} />
             </div>
             <div class="study-body">
-              <div class="study-top">
-                <span class="study-formula">{subject.formula}</span>
+              <div class="study-head-row">
+                <h3>
+                  <BiSpan en={subject.title.en} ko={subject.title.ko} />
+                </h3>
                 <span class="study-count">
                   <BiSpan en={`${count} ${count === 1 ? 'note' : 'notes'}`} ko={`${count}편`} />
                 </span>
               </div>
-              <h3>
-                <BiSpan en={subject.title.en} ko={subject.title.ko} />
-              </h3>
               <p class="summary">
                 <BiSpan en={subject.summary.en} ko={subject.summary.ko} />
               </p>

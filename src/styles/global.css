@@ -413,6 +413,37 @@ html[data-lang="ko"] .hero h1 {
   margin-bottom: 24px;
 }
 
+.section-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-plus {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pill);
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-sheen) var(--glass-smoke);
+  box-shadow: var(--glass-reflection);
+  color: var(--accent-text);
+  transition: var(--glass-feedback), transform 0.16s ease-out;
+}
+
+.section-plus:hover {
+  background-color: var(--glass-hover);
+  border-color: var(--glass-rim-lit);
+  color: var(--ink);
+  transform: scale(1.05);
+}
+
+.section-plus .icon {
+  width: 14px;
+  height: 14px;
+}
+
 h2 {
   font-size: clamp(26px, 2.8vw, 35px);
   line-height: 1.18;
@@ -756,19 +787,11 @@ h3 {
   min-width: 0;
 }
 
-.study-top {
+.study-head-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
-}
-
-.study-formula {
-  font: 400 11px/1.2 var(--mono);
-  color: var(--study-accent);
-  opacity: 0.9;
-  letter-spacing: 0.01em;
 }
 
 .study h3 {
