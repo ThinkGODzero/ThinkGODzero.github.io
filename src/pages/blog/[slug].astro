@@ -92,6 +92,25 @@ const backLabel =
             <BiSpan en="Draft template" ko="초안 템플릿" />
           </span>
         )}
+        <div class="article-meta-tools">
+          <button type="button" class="article-tool-btn" data-note-toggle-all hidden>
+            <span data-note-expand>
+              <BiSpan en="Expand toggles" ko="토글 모두 펼치기" />
+            </span>
+            <span data-note-collapse hidden>
+              <BiSpan en="Collapse toggles" ko="토글 모두 접기" />
+            </span>
+          </button>
+          <div class="lang lang--inline" role="group" aria-label="Article language switch">
+            <span class="lang-thumb" aria-hidden="true"></span>
+            <button type="button" lang="en" data-lang-btn="en" aria-label="English" aria-pressed="true">
+              EN
+            </button>
+            <button type="button" lang="ko" data-lang-btn="ko" aria-label="한국어" aria-pressed="false">
+              KR
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* English view */}
@@ -130,6 +149,45 @@ const backLabel =
           <BiSpan en={`Back to ${backLabel.en}`} ko={`${backLabel.ko} 목록으로`} />
         </a>
       </div>
+
+      <script is:inline>
+        (() => {
+          const btn = document.querySelector('[data-note-toggle-all]');
+          if (!btn) return;
+          const expandLbl = btn.querySelector('[data-note-expand]');
+          const collapseLbl = btn.querySelector('[data-note-collapse]');
+
+          function getVisibleToggles() {
+            const lang = document.documentElement.dataset.lang === 'ko' ? 'ko' : 'en';
+            const container = document.querySelector(`.archive-article [data-lang-only="${lang}"]`);
+            return container ? [...container.querySelectorAll('details.note-toggle')] : [];
+          }
+
+          function syncButton() {
+            const toggles = getVisibleToggles();
+            btn.hidden = toggles.length === 0;
+            if (!toggles.length) return;
+            const anyClosed = toggles.some((d) => !d.open);
+            if (expandLbl) expandLbl.hidden = !anyClosed;
+            if (collapseLbl) collapseLbl.hidden = anyClosed;
+          }
+
+          btn.addEventListener('click', () => {
+            const toggles = getVisibleToggles();
+            const anyClosed = toggles.some((d) => !d.open);
+            toggles.forEach((d) => {
+              d.open = anyClosed;
+            });
+            syncButton();
+          });
+
+          document.querySelectorAll('.archive-article details.note-toggle').forEach((d) => {
+            d.addEventListener('toggle', syncButton);
+          });
+          document.addEventListener('pioneer:langchange', syncButton);
+          syncButton();
+        })();
+      </script>
     </article>
   </ArchiveShell>
 </BaseLayout>

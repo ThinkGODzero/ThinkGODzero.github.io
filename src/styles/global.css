@@ -1558,10 +1558,40 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px 14px;
   margin-top: 16px;
   padding-bottom: 24px;
   border-bottom: var(--rule);
+}
+
+.article-meta-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.article-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  background: var(--glass-smoke);
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  color: var(--slate);
+  transition: color 0.16s ease-out, background-color 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.article-tool-btn:hover {
+  color: var(--ink);
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.lang--inline {
+  transform: scale(0.92);
+  transform-origin: right center;
 }
 
 .prose {
@@ -1646,6 +1676,120 @@ h3 {
 
 .prose .katex {
   color: var(--ink);
+}
+
+/* Notion Toggle Blocks & Tables/Images Inside Notes */
+.prose details.note-toggle {
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass-panel-bg);
+  transition: border-color 0.18s ease-out, background-color 0.18s ease-out;
+}
+
+.prose details.note-toggle[open] {
+  border-color: var(--line-strong);
+  background: var(--glass-smoke);
+}
+
+.prose details.note-toggle > summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 18px 13px 40px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+  user-select: none;
+}
+
+.prose details.note-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.note-toggle > summary::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid var(--slate);
+  border-bottom: 1.6px solid var(--slate);
+  transform: translateY(-50%) rotate(-45deg);
+  transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.24, 1), border-color 0.16s ease-out;
+}
+
+.prose details.note-toggle[open] > summary::before {
+  transform: translateY(-65%) rotate(45deg);
+  border-color: var(--accent);
+}
+
+.prose details.note-toggle > summary:hover {
+  color: var(--ink);
+}
+
+.prose details.note-toggle--h1 > summary,
+.prose details.note-toggle--h2 > summary {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.prose details.note-toggle--h3 > summary {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.prose .note-toggle-body {
+  padding: 4px 20px 18px 40px;
+  border-top: var(--rule);
+}
+
+.prose .note-toggle-body > :first-child {
+  margin-top: 14px;
+}
+
+.prose .note-toggle-body > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .note-toggle-body details.note-toggle {
+  margin: 12px 0;
+  background: var(--glass-panel-bg);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border-radius: 14px;
+  border: var(--rule);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 22px 0;
+  font-size: 14.5px;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border-bottom: var(--rule);
+  text-align: left;
+}
+
+.prose th {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line-strong);
 }
 
 /* CV Layout */
