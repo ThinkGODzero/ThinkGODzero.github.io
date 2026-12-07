@@ -135,7 +135,7 @@ main.frame {
 }
 
 /* Shared Overhead-Lit Mask Border Utility (Entangle optical glass language) */
-:where(.topic, .study, .panel-cell, .glass-sheet, .nav-trough, .lang, .cta:not(.primary), .pill-btn, .filter-pill, .section-plus, .glass-banner)::before {
+:where(.topic, .study, .panel-cell, .glass-sheet, .nav-trough, .lang, .cta:not(.primary), .pill-btn, .filter-pill, .section-plus, .glass-banner, .prose blockquote)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1634,7 +1634,7 @@ h3 {
 
 .prose strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 650;
 }
 
 .prose ul,
@@ -1648,12 +1648,21 @@ h3 {
 }
 
 .prose blockquote {
-  margin: 24px 0;
-  padding: 16px 20px;
-  border-left: 2px solid var(--accent);
-  border-radius: 0 14px 14px 0;
+  position: relative;
+  margin: 26px 0 30px;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 16px;
   background: var(--glass-panel-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .prose code:not(pre code) {

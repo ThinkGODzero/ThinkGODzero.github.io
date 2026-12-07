@@ -13,7 +13,7 @@ draft: false
 > <strong>한 줄 핵심 요약</strong> — RBM은 손실 함수 대신 물리학의 <strong>에너지(Energy)</strong>로 데이터의 확률밀도함수(PDF)를 정의하는 이분 그래프 생성 모델입니다. 같은 층 내 연결을 제거(`Restricted`)함으로써 양방향 조건부 확률 $p(h_i=1\mid\mathbf{v})$와 $p(v_j=1\mid\mathbf{h})$가 일반 신경망의 순전파(선형 결합 + 시그모이드)와 정확히 일치하게 됩니다.
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>01. 볼츠만 머신에서 RBM으로 — 깊이와 추상화</summary>
+<summary>01 · 볼츠만 머신에서 RBM으로 — 깊이와 추상화</summary>
 <div class="note-toggle-body">
 
 딥러닝에서 '깊다(Deep)'는 말에는 두 가지 의미가 있습니다. <strong>구조적 깊이(physical depth)</strong>는 층을 몇 개 쌓았는지를 가리키며, <strong>추상화(Abstraction)</strong>는 관측값의 조합에서 그 배후의 잠재 속성을 표현하는 능력입니다. RBM은 은닉층이 하나뿐이지만 레이어 간 <strong>추상화(Abstraction)</strong>가 매우 잘 이루어지기 때문에 '딥러닝의 시초'로 불립니다.
@@ -37,7 +37,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>02. RBM vs. 표준 순전파 신경망 비교</summary>
+<summary>02 · RBM vs. 표준 순전파 신경망 비교</summary>
 <div class="note-toggle-body">
 
 | 구분 | 일반 신경망 (Feedforward NN) | 제한 볼츠만 머신 (RBM) |
@@ -52,7 +52,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>03. RBM 4대 구성 요소 · 텐서 차원 · 학습 파라미터 수</summary>
+<summary>03 · RBM 4대 구성 요소 · 텐서 차원 · 학습 파라미터 수</summary>
 <div class="note-toggle-body">
 
 가시 유닛 $d$개, 은닉 유닛 $n$개일 때 두 상태 벡터는 열벡터로 표기합니다. 핵심 구성 요소는 가시 상태, 은닉 상태, 연결 가중치, 편향(가시/은닉)으로 이루어집니다.
@@ -77,7 +77,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>04. Energy · Boltzmann 분포 · Free Energy</summary>
+<summary>04 · Energy · Boltzmann 분포 · Free Energy</summary>
 <div class="note-toggle-body">
 
 볼츠만 분포(Boltzmann Distribution)는 상태 $x$의 에너지 $E(x)$로부터 확률을 정의합니다. 분모의 $Z$는 모든 가능 상태의 볼츠만 가중치를 합해 $\sum_x p(x)=1$을 보장하는 <strong>분배 함수(<em>partition function</em>)</strong>입니다.
@@ -117,7 +117,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>05. 조건부 확률 4단계 유도 & 양방향 경로</summary>
+<summary>05 · 조건부 확률 4단계 유도 & 양방향 경로</summary>
 <div class="note-toggle-body">
 
 **1단계 · Bayes Rule 적용 및 $1/Z$ 약분** — 분자·분모의 결합확률에 공통으로 들어 있는 $1/Z$가 그대로 소거됩니다.
@@ -161,7 +161,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>06. 백지 복습 실수 포인트 체크리스트</summary>
+<summary>06 · 백지 복습 실수 포인트 체크리스트</summary>
 <div class="note-toggle-body">
 
 | 점검 항목 | 기존 실수 / 누락 | 정확한 교정 정답 |

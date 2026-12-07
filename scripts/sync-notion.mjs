@@ -206,15 +206,32 @@ function indentBlock(md, spaces = 2) {
 }
 
 async function renderToggleBlock(summaryMd, children, slug, targetLang, headingLevel = 0) {
-  const childMd = children.length ? (await blocksToMarkdown(children, slug, targetLang)).trim() : '';
-  const childScan = scanBilingualMarkers(children);
+  let effectiveSummary = (summaryMd || '').trim();
+  let effectiveChildren = children;
+
+  // Defensive fallback: if Notion left a toggle title empty and placed the label in its first child
+  if (!effectiveSummary && effectiveChildren.length > 0) {
+    const first = effectiveChildren[0];
+    const firstVal = first?.[first.type];
+    if (
+      firstVal?.rich_text?.length &&
+      (!first._children || first._children.length === 0) &&
+      ['paragraph', 'numbered_list_item', 'bulleted_list_item', 'heading_1', 'heading_2', 'heading_3'].includes(first.type)
+    ) {
+      effectiveSummary = richTextToMarkdown(firstVal.rich_text).trim();
+      effectiveChildren = effectiveChildren.slice(1);
+    }
+  }
+
+  const childMd = effectiveChildren.length ? (await blocksToMarkdown(effectiveChildren, slug, targetLang)).trim() : '';
+  const childScan = scanBilingualMarkers(effectiveChildren);
   // If this toggle only wrapped language-specific sub-blocks and none match targetLang, omit it
   if (targetLang && !childMd && (childScan.hasKo || childScan.hasEn)) {
     return '';
   }
 
   const levelClass = headingLevel > 0 ? ` note-toggle--h${headingLevel}` : '';
-  const summaryText = splitBilingualLabel(summaryMd, targetLang) || (targetLang === 'ko' ? '세부 내용' : 'Details');
+  const summaryText = splitBilingualLabel(effectiveSummary, targetLang) || (targetLang === 'ko' ? '세부 내용' : 'Details');
 
   if (!childMd) {
     return `<details class="note-toggle${levelClass}">\n<summary>${summaryText}</summary>\n</details>\n`;

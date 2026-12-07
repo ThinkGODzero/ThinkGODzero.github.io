@@ -13,7 +13,7 @@ draft: false
 > **Executive Summary** — A Restricted Boltzmann Machine (RBM) is a bipartite generative model that defines a probability density function (PDF) via physical **Energy** instead of a discriminative loss. By severing intra-layer connections (`Restricted`), both conditional probabilities $p(h_i=1\mid\mathbf{v})$ and $p(v_j=1\mid\mathbf{h})$ reduce exactly to a standard neural-network forward pass followed by a Sigmoid gate.
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>01. From Boltzmann Machine to RBM — Depth & Abstraction</summary>
+<summary>01 · From Boltzmann Machine to RBM — Depth & Abstraction</summary>
 <div class="note-toggle-body">
 
 In deep learning, *deep* carries two distinct meanings: **physical depth** (the number of stacked layers) and **abstraction** (representing latent high-level attributes from combinations of observable inputs). Even with a single hidden layer, the RBM is regarded as an origin of deep learning because it achieves strong inter-layer **abstraction**.
@@ -37,7 +37,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>02. RBM vs. Standard Feedforward Neural Network</summary>
+<summary>02 · RBM vs. Standard Feedforward Neural Network</summary>
 <div class="note-toggle-body">
 
 | Criterion | Standard Feedforward NN | Restricted Boltzmann Machine (RBM) |
@@ -52,7 +52,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>03. Core Components, Tensor Dimensions & Parameter Budget</summary>
+<summary>03 · Core Components, Tensor Dimensions & Parameter Budget</summary>
 <div class="note-toggle-body">
 
 With $d$ visible units and $n$ hidden units (represented as column vectors), the model consists of visible/hidden states, shared coupling weights, and layer-specific biases:
@@ -77,7 +77,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>04. Energy, Boltzmann Distribution & Free Energy</summary>
+<summary>04 · Energy, Boltzmann Distribution & Free Energy</summary>
 <div class="note-toggle-body">
 
 The Boltzmann distribution assigns higher probability to lower-energy states, normalized by the **partition function** $Z$ so that $\sum_x p(x)=1$:
@@ -117,7 +117,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>05. 4-Step Conditional Probability Derivation & Bidirectional Paths</summary>
+<summary>05 · 4-Step Conditional Probability Derivation & Bidirectional Paths</summary>
 <div class="note-toggle-body">
 
 **Step 1 · Apply Bayes' rule and cancel $1/Z$** — The common partition factor $1/Z$ cancels directly between numerator and denominator.
@@ -161,7 +161,7 @@ $$
 </details>
 
 <details class="note-toggle note-toggle--h3" open>
-<summary>06. Self-Review Checklist</summary>
+<summary>06 · Self-Review Checklist</summary>
 <div class="note-toggle-body">
 
 | Check | Common Pitfall | Verified Correction |
