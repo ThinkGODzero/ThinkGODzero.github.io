@@ -15,57 +15,110 @@ const studyGroups = await getStudyGroups();
   activeNav="blog"
 >
   <ArchiveShell activePath="study">
-    <section class="archive-hero">
-      <h1>
-        <BiSpan en="Study Archive" ko="공부 노트" />
-      </h1>
-      <p class="page-lead">
-        <BiSpan
-          en="Structured derivations, reference notes, and implementations organized by foundational subject."
-          ko="전자기학, 안테나 이론, 마이크로파 이론, 양자광학 4개 과목별로 정리한 기초 이론 노트입니다."
-        />
-      </p>
+    <section class="archive-hero archive-hero--row">
+      <div>
+        <h1>
+          <BiSpan en="Study Archive" ko="공부 노트" />
+        </h1>
+        <p class="page-lead">
+          <BiSpan
+            en="Structured derivations, reference notes, and implementations organized by foundational subject."
+            ko="전자기학, 안테나 이론, 마이크로파 이론, 양자광학 4개 과목별로 정리한 기초 이론 노트입니다."
+          />
+        </p>
+      </div>
+
+      <div class="archive-hero-actions">
+        <button type="button" class="filter-pill" data-toggle-all="toggle">
+          <span data-toggle-label-collapse>
+            <BiSpan en="Collapse all" ko="모두 접기" />
+          </span>
+          <span data-toggle-label-expand hidden>
+            <BiSpan en="Expand all" ko="모두 펼치기" />
+          </span>
+        </button>
+      </div>
     </section>
 
     {STUDY_SUBJECTS.map((subject, idx) => {
       const notes = studyGroups.filter((g) => g.subject === subject.slug);
       const indexStr = String(idx + 1).padStart(2, '0');
       return (
-        <section id={subject.slug} class="split-band" aria-labelledby={`study-band-${subject.slug}`}>
-          <div class="split-intro">
-            <div class="split-title-row">
+        <details id={subject.slug} class="split-toggle" open>
+          <summary class="split-toggle-head">
+            <span class="split-title-row">
               <span class="split-idx">{indexStr}</span>
-              <h2 id={`study-band-${subject.slug}`}>
+              <span class="split-toggle-title">
                 <BiSpan en={subject.title.en} ko={subject.title.ko} />
-              </h2>
-            </div>
-            <p class="split-desc">
-              <BiSpan en={subject.lead.en} ko={subject.lead.ko} />
-            </p>
-            <a class="split-link" href={`/study/${subject.slug}`}>
-              <BiSpan
-                en={`Open ${subject.title.en} (${notes.length})`}
-                ko={`${subject.title.ko} 전용 페이지 (${notes.length}편)`}
-              />
-            </a>
-          </div>
+              </span>
+            </span>
+            <span class="split-toggle-right">
+              <span class="study-count">
+                <BiSpan en={`${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`} ko={`${notes.length}편`} />
+              </span>
+              <svg class="icon split-chevron" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m7 5 5 5-5 5" />
+              </svg>
+            </span>
+          </summary>
 
-          <div class="split-list">
-            {notes.length > 0 ? (
-              notes.map((group) => (
-                <SkillRow group={group} accent={subject.accent} idPrefix={`study-${subject.slug}`} />
-              ))
-            ) : (
-              <p class="split-empty">
-                <BiSpan
-                  en="No published notes in this subject yet."
-                  ko="아직 이 과목에 발행된 노트가 없습니다."
-                />
+          <div class="split-band split-band--inside">
+            <div class="split-intro">
+              <p class="split-desc" style="margin-top:0;">
+                <BiSpan en={subject.lead.en} ko={subject.lead.ko} />
               </p>
-            )}
+              <a class="split-link" href={`/study/${subject.slug}`}>
+                <BiSpan
+                  en={`Open ${subject.title.en}`}
+                  ko={`${subject.title.ko} 전용 페이지`}
+                />
+              </a>
+            </div>
+
+            <div class="split-list">
+              {notes.length > 0 ? (
+                notes.map((group) => (
+                  <SkillRow group={group} accent={subject.accent} idPrefix={`study-${subject.slug}`} />
+                ))
+              ) : (
+                <p class="split-empty">
+                  <BiSpan
+                    en="No published notes in this subject yet."
+                    ko="아직 이 과목에 발행된 노트가 없습니다."
+                  />
+                </p>
+              )}
+            </div>
           </div>
-        </section>
+        </details>
       );
     })}
+
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('[data-toggle-all]');
+        const groups = [...document.querySelectorAll('.archive-main .split-toggle')];
+        if (!btn || !groups.length) return;
+        const labelCollapse = btn.querySelector('[data-toggle-label-collapse]');
+        const labelExpand = btn.querySelector('[data-toggle-label-expand]');
+
+        function syncLabel() {
+          const anyOpen = groups.some((d) => d.open);
+          if (labelCollapse) labelCollapse.hidden = !anyOpen;
+          if (labelExpand) labelExpand.hidden = anyOpen;
+        }
+
+        btn.addEventListener('click', () => {
+          const anyOpen = groups.some((d) => d.open);
+          groups.forEach((d) => {
+            d.open = !anyOpen;
+          });
+          syncLabel();
+        });
+
+        groups.forEach((d) => d.addEventListener('toggle', syncLabel));
+        syncLabel();
+      })();
+    </script>
   </ArchiveShell>
 </BaseLayout>
