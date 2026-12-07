@@ -6,7 +6,7 @@ import { availabilityLabel, type BlogGroup } from '@/lib/blog';
 
 interface Props {
   group: BlogGroup;
-  accent?: 'cyan' | 'blue' | 'gold' | 'violet';
+  accent?: 'cyan' | 'blue' | 'gold' | 'violet' | 'teal';
   idPrefix?: string;
 }
 
@@ -29,7 +29,9 @@ const badgeAccent =
         ? 'gold'
         : group.subject === 'quantum-optics'
           ? 'violet'
-          : accent;
+          : group.subject === 'ai'
+            ? 'teal'
+            : accent;
 ---
 
 <a

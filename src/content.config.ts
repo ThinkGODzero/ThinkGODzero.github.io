@@ -11,7 +11,7 @@ const blog = defineCollection({
     translationKey: z.string(),
     archive: z.enum(['study', 'insight']),
     subject: z
-      .enum(['electromagnetism', 'antenna-theory', 'microwave-theory', 'quantum-optics'])
+      .enum(['electromagnetism', 'antenna-theory', 'microwave-theory', 'quantum-optics', 'ai'])
       .optional(),
     topic: z
       .enum([

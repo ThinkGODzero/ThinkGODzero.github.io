@@ -727,24 +727,29 @@ h3 {
   transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.24, 1), background 0.24s ease-out;
 }
 
-.study[data-accent="cyan"] {
+:is(.study, .study-orb)[data-accent="cyan"] {
   --study-accent: var(--pole-b);
   --study-glow: var(--glow-blue);
 }
 
-.study[data-accent="blue"] {
+:is(.study, .study-orb)[data-accent="blue"] {
   --study-accent: var(--accent);
   --study-glow: var(--glow-violet);
 }
 
-.study[data-accent="gold"] {
+:is(.study, .study-orb)[data-accent="gold"] {
   --study-accent: var(--gold);
   --study-glow: var(--glow-gold);
 }
 
-.study[data-accent="violet"] {
+:is(.study, .study-orb)[data-accent="violet"] {
   --study-accent: var(--pole-a);
   --study-glow: var(--glow-violet);
+}
+
+:is(.study, .study-orb)[data-accent="teal"] {
+  --study-accent: var(--substrate-lattice);
+  --study-glow: var(--glow-teal);
 }
 
 /* Localized optical halo behind the glass sphere */
@@ -1363,6 +1368,11 @@ h3 {
 .skill-row[data-accent="violet"] {
   --row-accent: var(--pole-a);
   --row-glow: var(--glow-violet);
+}
+
+.skill-row[data-accent="teal"] {
+  --row-accent: var(--substrate-lattice);
+  --row-glow: var(--glow-teal);
 }
 
 .skill-badge {

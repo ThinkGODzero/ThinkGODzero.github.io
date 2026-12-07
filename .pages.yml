@@ -51,6 +51,7 @@ content:
             - { value: antenna-theory, label: Antenna Theory }
             - { value: microwave-theory, label: Microwave Theory }
             - { value: quantum-optics, label: Quantum Optics }
+            - { value: ai, label: AI }
       - name: topic
         label: Insight Topic
         type: select

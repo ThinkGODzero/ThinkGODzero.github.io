@@ -10,7 +10,8 @@ export type StudySubjectSlug =
   | 'electromagnetism'
   | 'antenna-theory'
   | 'microwave-theory'
-  | 'quantum-optics';
+  | 'quantum-optics'
+  | 'ai';
 
 export interface TopicMeta {
   slug: TopicSlug;
@@ -23,7 +24,7 @@ export interface TopicMeta {
 
 export interface StudySubjectMeta {
   slug: StudySubjectSlug;
-  accent: 'cyan' | 'blue' | 'gold' | 'violet';
+  accent: 'cyan' | 'blue' | 'gold' | 'violet' | 'teal';
   formula: string;
   title: BiText;
   summary: BiText;
@@ -137,6 +138,20 @@ export const STUDY_SUBJECTS: StudySubjectMeta[] = [
     lead: {
       en: 'Notes on quantized electromagnetic modes, optical cavities, coherence, and light–matter coupling.',
       ko: '양자화된 전자기 모드, 광 공진기, 결맞음 및 빛-물질 상호작용에 관한 공부 노트 아카이브입니다.',
+    },
+  },
+  {
+    slug: 'ai',
+    accent: 'teal',
+    formula: 'θ ← θ − η∇L',
+    title: { en: 'AI', ko: 'AI' },
+    summary: {
+      en: 'Neural architectures, surrogate modeling, and optimization.',
+      ko: '신경망 구조, 대리 모델링 및 최적화 기초 이론을 정리합니다.',
+    },
+    lead: {
+      en: 'Study notes on deep learning architectures, backpropagation, surrogate modeling, and physics-informed AI.',
+      ko: '딥러닝 구조, 역전파, 대리 모델 및 물리 기반 AI에 관한 공부 노트 아카이브입니다.',
     },
   },
 ];

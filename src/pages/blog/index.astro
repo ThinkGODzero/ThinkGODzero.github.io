@@ -95,7 +95,7 @@ const allInsights = await getInsightGroups();
     <details id="insight-archive" class="split-toggle" open>
       <summary class="split-toggle-head">
         <span class="split-title-row">
-          <span class="split-idx">05</span>
+          <span class="split-idx">{String(STUDY_SUBJECTS.length + 1).padStart(2, '0')}</span>
           <span class="split-toggle-title">
             <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
           </span>

@@ -99,6 +99,7 @@
   --glow-blue: rgba(118, 156, 255, 0.30);
   --glow-gold: rgba(223, 178, 105, 0.24);
   --glow-violet: rgba(156, 132, 255, 0.30);
+  --glow-teal: rgba(77, 184, 174, 0.28);
 
   /* Typography — Geologica (open geometric display) + Inter (cv11 UI/body) + Pretendard (Korean) */
   --display: "Geologica", "Pretendard Variable", "Segoe UI", sans-serif;
