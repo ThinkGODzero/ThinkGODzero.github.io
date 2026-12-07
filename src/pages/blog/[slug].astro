@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BiSpan from '@/components/BiSpan.astro';
+import ArchiveShell from '@/components/ArchiveShell.astro';
 import { STUDY_SUBJECTS, formatDate } from '@/i18n/locale';
 import { getAllBlogGroups, availabilityLabel, type BlogGroup } from '@/lib/blog';
 
@@ -59,74 +60,76 @@ const backLabel =
   activeNav="blog"
   includeKatex={true}
 >
-  <article class="article-wrap">
-    <a class="breadcrumb" href={backHref}>
-      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M17 10H4m5 5-5-5 5-5" />
-      </svg>
-      <BiSpan en={backLabel.en} ko={backLabel.ko} />
-    </a>
-
-    <h1 style="font-size: clamp(30px, 3.8vw, 44px); line-height: 1.15; letter-spacing: -0.045em;">
-      <BiSpan en={titleEn} ko={titleKo} />
-    </h1>
-
-    <p class="page-lead" style="margin-top: 14px;">
-      <BiSpan en={summaryEn} ko={summaryKo} />
-    </p>
-
-    <div class="article-meta-row">
-      <time class="date" datetime={group.date.toISOString().slice(0, 10)}>
-        <BiSpan en={dateText.en} ko={dateText.ko} />
-      </time>
-      <span class="tag">
-        <BiSpan en={tagEn} ko={tagKo} />
-      </span>
-      <span class="availability">
-        <BiSpan en={avail.en} ko={avail.ko} />
-      </span>
-      {group.draft && (
-        <span class="draft">
-          <BiSpan en="Draft template" ko="초안 템플릿" />
-        </span>
-      )}
-    </div>
-
-    {/* English view */}
-    <div data-lang-only="en" class="prose">
-      {EnContent ? (
-        <EnContent />
-      ) : (
-        <>
-          <div class="glass-banner" style="padding: 14px 18px; margin-bottom: 24px; font-size: 13px; color: var(--caption);">
-            This entry is currently written in Korean only. Showing the Korean original below.
-          </div>
-          {KoContent && <KoContent />}
-        </>
-      )}
-    </div>
-
-    {/* Korean view */}
-    <div data-lang-only="ko" class="prose">
-      {KoContent ? (
-        <KoContent />
-      ) : (
-        <>
-          <div class="glass-banner" style="padding: 14px 18px; margin-bottom: 24px; font-size: 13px; color: var(--caption);">
-            이 글은 현재 영문으로만 작성되어 있습니다. 아래 영문 원문을 표시합니다.
-          </div>
-          {EnContent && <EnContent />}
-        </>
-      )}
-    </div>
-
-    <div class="section-foot" style="margin-top: 48px; padding-top: 24px; border-top: var(--rule); justify-content: flex-start;">
-      <a class="pill-btn" href={backHref}>
+  <ArchiveShell activePath={`post:${group.slug}`}>
+    <article class="archive-article">
+      <a class="breadcrumb" href={backHref}>
         <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M17 10H4m5 5-5-5 5-5" />
         </svg>
-        <BiSpan en={`Back to ${backLabel.en}`} ko={`${backLabel.ko} 목록으로`} />
+        <BiSpan en={backLabel.en} ko={backLabel.ko} />
       </a>
-    </div>
-  </article>
+
+      <h1 style="font-weight: 300; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.03em;">
+        <BiSpan en={titleEn} ko={titleKo} />
+      </h1>
+
+      <p class="page-lead" style="margin-top: 14px;">
+        <BiSpan en={summaryEn} ko={summaryKo} />
+      </p>
+
+      <div class="article-meta-row">
+        <time class="date" datetime={group.date.toISOString().slice(0, 10)}>
+          <BiSpan en={dateText.en} ko={dateText.ko} />
+        </time>
+        <span class="tag">
+          <BiSpan en={tagEn} ko={tagKo} />
+        </span>
+        <span class="availability">
+          <BiSpan en={avail.en} ko={avail.ko} />
+        </span>
+        {group.draft && (
+          <span class="draft">
+            <BiSpan en="Draft template" ko="초안 템플릿" />
+          </span>
+        )}
+      </div>
+
+      {/* English view */}
+      <div data-lang-only="en" class="prose">
+        {EnContent ? (
+          <EnContent />
+        ) : (
+          <>
+            <div class="glass-banner" style="padding: 14px 18px; margin-bottom: 24px; font-size: 13px; color: var(--caption);">
+              This entry is currently written in Korean only. Showing the Korean original below.
+            </div>
+            {KoContent && <KoContent />}
+          </>
+        )}
+      </div>
+
+      {/* Korean view */}
+      <div data-lang-only="ko" class="prose">
+        {KoContent ? (
+          <KoContent />
+        ) : (
+          <>
+            <div class="glass-banner" style="padding: 14px 18px; margin-bottom: 24px; font-size: 13px; color: var(--caption);">
+              이 글은 현재 영문으로만 작성되어 있습니다. 아래 영문 원문을 표시합니다.
+            </div>
+            {EnContent && <EnContent />}
+          </>
+        )}
+      </div>
+
+      <div class="section-foot" style="margin-top: 48px; padding-top: 24px; border-top: var(--rule); justify-content: flex-start;">
+        <a class="pill-btn" href={backHref}>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M17 10H4m5 5-5-5 5-5" />
+          </svg>
+          <BiSpan en={`Back to ${backLabel.en}`} ko={`${backLabel.ko} 목록으로`} />
+        </a>
+      </div>
+    </article>
+  </ArchiveShell>
 </BaseLayout>

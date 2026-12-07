@@ -1,0 +1,84 @@
+---
+import BiSpan from '@/components/BiSpan.astro';
+import EngineeringDiagrams from '@/components/EngineeringDiagrams.astro';
+import { formatDate } from '@/i18n/locale';
+import { availabilityLabel, type BlogGroup } from '@/lib/blog';
+
+interface Props {
+  group: BlogGroup;
+  accent?: 'cyan' | 'blue' | 'gold' | 'violet';
+  idPrefix?: string;
+}
+
+const { group, accent = 'violet', idPrefix = 'row' } = Astro.props;
+const dateText = formatDate(group.date);
+const avail = availabilityLabel(group);
+const titleEn = group.en?.data.title ?? group.ko?.data.title ?? group.slug;
+const titleKo = group.ko?.data.title ?? group.en?.data.title ?? group.slug;
+const summaryEn = group.en?.data.summary ?? group.ko?.data.summary ?? '';
+const summaryKo = group.ko?.data.summary ?? group.en?.data.summary ?? '';
+const tagEn = group.en?.data.tag ?? group.ko?.data.tag ?? '';
+const tagKo = group.ko?.data.tag ?? group.en?.data.tag ?? '';
+
+const badgeAccent =
+  group.subject === 'electromagnetism'
+    ? 'cyan'
+    : group.subject === 'antenna-theory'
+      ? 'blue'
+      : group.subject === 'microwave-theory'
+        ? 'gold'
+        : group.subject === 'quantum-optics'
+          ? 'violet'
+          : accent;
+---
+
+<a
+  href={`/blog/${group.slug}`}
+  class="skill-row"
+  data-archive={group.archive}
+  data-subject={group.subject ?? ''}
+  data-topic={group.topic ?? 'general'}
+  data-accent={badgeAccent}
+>
+  <span class="skill-badge" aria-hidden="true">
+    {group.subject ? (
+      <EngineeringDiagrams kind={group.subject} idPrefix={`${idPrefix}-${group.slug}`} />
+    ) : (
+      <svg class="drawing optical-svg" viewBox="0 0 80 80">
+        <circle class="guide" cx="40" cy="40" r="26" />
+        <path d="M22 48 Q32 22 40 40 T58 32" />
+        <circle class="point" cx="22" cy="48" r="2.4" />
+        <circle class="point" cx="58" cy="32" r="2.4" />
+      </svg>
+    )}
+  </span>
+
+  <span class="skill-body">
+    <span class="skill-meta-line">
+      <time datetime={group.date.toISOString().slice(0, 10)}>
+        <BiSpan en={dateText.en} ko={dateText.ko} />
+      </time>
+      <span class="skill-sep" aria-hidden="true">/</span>
+      <span><BiSpan en={tagEn} ko={tagKo} /></span>
+      <span class="skill-sep" aria-hidden="true">/</span>
+      <span><BiSpan en={avail.en} ko={avail.ko} /></span>
+      {group.draft && (
+        <span class="skill-draft">
+          <BiSpan en="Draft" ko="초안" />
+        </span>
+      )}
+    </span>
+
+    <span class="skill-title">
+      <BiSpan en={titleEn} ko={titleKo} />
+    </span>
+
+    <span class="skill-desc">
+      <BiSpan en={summaryEn} ko={summaryKo} />
+    </span>
+  </span>
+
+  <svg class="skill-arrow icon" viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M4 10h12m-4-4 4 4-4 4" />
+  </svg>
+</a>

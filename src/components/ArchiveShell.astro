@@ -1,0 +1,138 @@
+---
+import BiSpan from '@/components/BiSpan.astro';
+import { STUDY_SUBJECTS, type StudySubjectSlug } from '@/i18n/locale';
+import { getAllBlogGroups } from '@/lib/blog';
+
+interface Props {
+  activePath:
+    | 'blog'
+    | 'study'
+    | 'insights'
+    | `study:${StudySubjectSlug}`
+    | `post:${string}`;
+}
+
+const { activePath } = Astro.props;
+const allPosts = await getAllBlogGroups();
+const recentPosts = allPosts.slice(0, 4);
+
+const studyCounts = new Map<string, number>();
+for (const s of STUDY_SUBJECTS) {
+  studyCounts.set(s.slug, allPosts.filter((p) => p.archive === 'study' && p.subject === s.slug).length);
+}
+const insightCount = allPosts.filter((p) => p.archive === 'insight').length;
+const totalStudyCount = allPosts.filter((p) => p.archive === 'study').length;
+---
+
+<div class="archive-shell">
+  {/* Mobile collapsible archive drawer */}
+  <details class="archive-mobile-nav">
+    <summary class="archive-mobile-summary">
+      <span>
+        <BiSpan en="Archive navigation" ko="아카이브 목차" />
+      </span>
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m6 8 4 4 4-4" />
+      </svg>
+    </summary>
+    <div class="archive-mobile-body">
+      <a href="/blog" class={`side-link ${activePath === 'blog' ? 'is-active' : ''}`}>
+        <BiSpan en="Overview" ko="전체 보기" />
+      </a>
+      <a href="/study" class={`side-link ${activePath === 'study' ? 'is-active' : ''}`}>
+        <BiSpan en="Study Archive" ko="공부 노트" />
+        <span class="side-count">{totalStudyCount}</span>
+      </a>
+      {STUDY_SUBJECTS.map((s, idx) => (
+        <a
+          href={`/study/${s.slug}`}
+          class={`side-sublink ${activePath === `study:${s.slug}` ? 'is-active' : ''}`}
+        >
+          <span class="side-num">{idx + 1}</span>
+          <span class="side-label"><BiSpan en={s.title.en} ko={s.title.ko} /></span>
+          <span class="side-count">{studyCounts.get(s.slug) ?? 0}</span>
+        </a>
+      ))}
+      <a href="/insights" class={`side-link ${activePath === 'insights' ? 'is-active' : ''}`}>
+        <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
+        <span class="side-count">{insightCount}</span>
+      </a>
+    </div>
+  </details>
+
+  {/* Desktop persistent sticky sidebar (aihero.dev/skills inspired) */}
+  <aside class="archive-sidebar" aria-label="Archive navigation">
+    <div class="side-group">
+      <div class="side-heading">
+        <BiSpan en="Explore" ko="탐색" />
+      </div>
+      <a href="/blog" class={`side-link ${activePath === 'blog' ? 'is-active' : ''}`}>
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 5h12M4 10h12M4 15h8" />
+        </svg>
+        <span class="side-label"><BiSpan en="Overview" ko="전체 보기" /></span>
+        <span class="side-count">{allPosts.length}</span>
+      </a>
+      <a href="/insights" class={`side-link ${activePath === 'insights' ? 'is-active' : ''}`}>
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M10 3v2m0 10v2M5 10H3m14 0h-2m-1.5-4.5 1.4-1.4M5.1 14.9l1.4-1.4m7 0 1.4 1.4M5.1 5.1l1.4 1.4" />
+          <circle cx="10" cy="10" r="3" />
+        </svg>
+        <span class="side-label"><BiSpan en="Insight Archive" ko="인사이트 아카이브" /></span>
+        <span class="side-count">{insightCount}</span>
+      </a>
+    </div>
+
+    <div class="side-group">
+      <div class="side-heading-row">
+        <a href="/study" class={`side-heading-link ${activePath === 'study' ? 'is-active' : ''}`}>
+          <BiSpan en="Study Archive" ko="공부 노트" />
+        </a>
+        <span class="side-count">{totalStudyCount}</span>
+      </div>
+
+      <div class="side-tree">
+        {STUDY_SUBJECTS.map((s, idx) => (
+          <a
+            href={`/study/${s.slug}`}
+            class={`side-sublink ${activePath === `study:${s.slug}` ? 'is-active' : ''}`}
+          >
+            <span class="side-num">{idx + 1}</span>
+            <span class="side-label"><BiSpan en={s.title.en} ko={s.title.ko} /></span>
+            <span class="side-count">{studyCounts.get(s.slug) ?? 0}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="side-group">
+      <div class="side-heading">
+        <BiSpan en="What's New" ko="최근 기록" />
+      </div>
+      <div class="side-recent">
+        {recentPosts.map((post) => {
+          const titleEn = post.en?.data.title ?? post.ko?.data.title ?? post.slug;
+          const titleKo = post.ko?.data.title ?? post.en?.data.title ?? post.slug;
+          return (
+            <a
+              href={`/blog/${post.slug}`}
+              class={`side-recent-link ${activePath === `post:${post.slug}` ? 'is-active' : ''}`}
+            >
+              <BiSpan en={titleEn} ko={titleKo} />
+            </a>
+          );
+        })}
+        <a href="/blog" class="side-all-link">
+          <BiSpan en="All entries" ko="전체 목록" />
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 10h12m-4-4 4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="archive-main">
+    <slot />
+  </div>
+</div>

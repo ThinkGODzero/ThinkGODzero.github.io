@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BiSpan from '@/components/BiSpan.astro';
-import ArchiveRow from '@/components/ArchiveRow.astro';
+import ArchiveShell from '@/components/ArchiveShell.astro';
+import SkillRow from '@/components/SkillRow.astro';
 import { getInsightGroups } from '@/lib/blog';
 
 const insights = await getInsightGroups();
@@ -20,83 +21,76 @@ const filters = [
   titleKo="인사이트 아카이브 | 김두현"
   activeNav="blog"
 >
-  <section class="page-hero">
-    <a class="breadcrumb" href="/blog">
-      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M17 10H4m5 5-5-5 5-5" />
-      </svg>
-      <BiSpan en="Blog" ko="블로그" />
-    </a>
+  <ArchiveShell activePath="insights">
+    <section class="archive-hero">
+      <h1>
+        <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
+      </h1>
+      <p class="page-lead">
+        <BiSpan
+          en="Essays, paper notes, and architectural perspectives connecting RF hardware, novel materials, and AI-assisted design."
+          ko="RF 하드웨어, 신소재 이종결합, AI 기반 설계를 관통하는 논문 리뷰와 아키텍처 단상을 모아둔 공간입니다."
+        />
+      </p>
 
-    <h1>
-      <BiSpan en="Insight Archive" ko="인사이트 아카이브" />
-    </h1>
-    <p class="page-lead">
-      <BiSpan
-        en="Essays, paper notes, and architectural perspectives connecting RF hardware, novel materials, and AI-assisted design."
-        ko="RF 하드웨어, 신소재 이종결합, AI 기반 설계를 관통하는 논문 리뷰와 아키텍처 단상을 모아둔 공간입니다."
-      />
-    </p>
-
-    <div class="filter-bar" role="group" aria-label="Filter insights by topic">
-      {filters.map((f, idx) => (
-        <button
-          type="button"
-          class="filter-pill"
-          data-insight-filter={f.key}
-          aria-pressed={idx === 0 ? 'true' : 'false'}
-        >
-          <BiSpan en={f.en} ko={f.ko} />
-        </button>
-      ))}
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="insights-all-heading">
-    <div class="section-head">
-      <h2 id="insights-all-heading">
-        <BiSpan en="All Insights" ko="전체 인사이트" />
-      </h2>
-      <span class="mono-meta" id="insight-count">
-        <BiSpan en={`${insights.length} entries`} ko={`총 ${insights.length}편`} />
-      </span>
-    </div>
-
-    <div class="glass-sheet">
-      <div class="rows" id="insight-rows">
-        {insights.map((group) => (
-          <ArchiveRow group={group} />
+      <div class="filter-bar" role="group" aria-label="Filter insights by topic">
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            class="filter-pill"
+            data-insight-filter={f.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <BiSpan en={f.en} ko={f.ko} />
+          </button>
         ))}
       </div>
-    </div>
+    </section>
 
-    <p class="summary" id="insight-empty" hidden style="margin-top:20px;">
-      <BiSpan
-        en="No entries match this topic filter yet."
-        ko="선택한 주제의 인사이트 글이 아직 없습니다."
-      />
-    </p>
-  </section>
+    <section class="split-band" style="grid-template-columns: minmax(0, 1fr); padding-top: 20px;" aria-labelledby="insights-all-heading">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
+        <h2 id="insights-all-heading" style="font-size: 18px; color: var(--slate);">
+          <BiSpan en="All Insights" ko="전체 인사이트" />
+        </h2>
+        <span class="mono-meta" id="insight-count">
+          <BiSpan en={`${insights.length} entries`} ko={`총 ${insights.length}편`} />
+        </span>
+      </div>
 
-  <script is:inline>
-    (() => {
-      const buttons = [...document.querySelectorAll('[data-insight-filter]')];
-      const rows = [...document.querySelectorAll('#insight-rows .entry')];
-      const empty = document.getElementById('insight-empty');
+      <div class="split-list" id="insight-rows">
+        {insights.map((group) => (
+          <SkillRow group={group} accent="violet" idPrefix="ins" />
+        ))}
+      </div>
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.insightFilter || 'all';
-          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          let shown = 0;
-          rows.forEach((row) => {
-            const match = key === 'all' || row.dataset.topic === key;
-            row.hidden = !match;
-            if (match) shown += 1;
+      <p class="split-empty" id="insight-empty" hidden={insights.length > 0}>
+        <BiSpan
+          en="No entries match this topic filter yet."
+          ko="선택한 주제의 인사이트 글이 아직 없습니다."
+        />
+      </p>
+    </section>
+
+    <script is:inline>
+      (() => {
+        const buttons = [...document.querySelectorAll('[data-insight-filter]')];
+        const rows = [...document.querySelectorAll('#insight-rows .skill-row')];
+        const empty = document.getElementById('insight-empty');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.insightFilter || 'all';
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            let shown = 0;
+            rows.forEach((row) => {
+              const match = key === 'all' || row.dataset.topic === key;
+              row.hidden = !match;
+              if (match) shown += 1;
+            });
+            if (empty) empty.hidden = shown > 0;
           });
-          if (empty) empty.hidden = shown > 0;
         });
-      });
-    })();
-  </script>
+      })();
+    </script>
+  </ArchiveShell>
 </BaseLayout>
