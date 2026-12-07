@@ -159,7 +159,7 @@ const backLabel =
 
           function getVisibleToggles() {
             const lang = document.documentElement.dataset.lang === 'ko' ? 'ko' : 'en';
-            const container = document.querySelector(`.archive-article [data-lang-only="${lang}"]`);
+            const container = document.querySelector(`.archive-article .prose[data-lang-only="${lang}"]`);
             return container ? [...container.querySelectorAll('details.note-toggle')] : [];
           }
 

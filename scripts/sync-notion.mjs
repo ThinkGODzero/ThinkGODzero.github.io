@@ -92,9 +92,9 @@ function richTextToMarkdown(richTexts = []) {
         return `\`${raw}\``;
       }
       let text = escapeHtmlTags(raw);
-      if (ann.bold) text = `**${text}**`;
-      if (ann.italic) text = `*${text}*`;
-      if (ann.strikethrough) text = `~~${text}~~`;
+      if (ann.bold) text = `<strong>${text}</strong>`;
+      if (ann.italic) text = `<em>${text}</em>`;
+      if (ann.strikethrough) text = `<del>${text}</del>`;
       if (rt.href) text = `[${text}](${rt.href})`;
       return text;
     })
